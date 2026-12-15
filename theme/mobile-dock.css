@@ -1,0 +1,114 @@
+/* DCM mobile dock, 15/12/2026. Append once to dcm-design.css. */
+@media screen and (max-width: 600px) {
+    html:has(body.home #vcd-chat-root) {
+        scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    }
+    body.home:has(#vcd-chat-root) {
+        padding-bottom: calc(65px + env(safe-area-inset-bottom, 0px));
+    }
+    body.home:has(#vcd-chat-root)::after {
+        content: "";
+        position: fixed;
+        inset: auto 0 0;
+        height: calc(64px + env(safe-area-inset-bottom, 0px));
+        background: #fff;
+        border-top: 1px solid #e2d6eb;
+        box-shadow: 0 -3px 14px #3313480d;
+        pointer-events: none;
+        z-index: 79;
+    }
+    body.home #vcd-chat-root .vcd-contact-shortcuts {
+        inset: auto 66px calc(10px + env(safe-area-inset-bottom, 0px)) auto;
+        transform: none;
+    }
+    body.home #vcd-chat-root .dcm-social-links {
+        display: flex;
+        flex-flow: row nowrap;
+        gap: 8px;
+        margin: 0;
+    }
+    body.home #vcd-chat-root .vcd-contact-shortcuts a {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: #fff;
+        border: 1px solid #e6e0ef;
+        box-shadow: none;
+    }
+    body.home #vcd-chat-launcher {
+        right: 12px !important;
+        bottom: calc(9px + env(safe-area-inset-bottom, 0px));
+        width: 46px;
+        height: 46px;
+        background: #542475;
+        border-radius: 50%;
+        box-shadow: none;
+    }
+    body.home #vcd-chat-launcher svg { width: 25px; height: 25px; }
+    body.home #vcd-chat-panel { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+    body.home .dcm-floating-offer {
+        left: 10px;
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+        filter: none;
+        max-width: calc(100vw - 180px);
+    }
+    body.home .dcm-floating-offer a { height: 44px; }
+    body.home .dcm-floating-offer .dcm-code-stub { padding: 2px 34px 2px 8px; }
+    body.home .dcm-floating-offer .dcm-code-stub strong { font-size: 16px; }
+    body.home .dcm-floating-offer button { width: 30px; height: 30px; top: 7px; right: 2px; }
+    body.home .dcm-floating-offer .dcm-discount-seal { width: 53px; padding: 0; }
+    body.home .dcm-floating-offer .dcm-discount-seal b { font-size: 22px; }
+    body.home:has(.vcd-chat-is-open) .dcm-floating-offer { visibility: hidden; }
+    body.home:has(#vcd-chat-root):not(:has(.dcm-floating-offer:not([hidden])))::after,
+    body.home:has(.vcd-chat-is-open)::after {
+        content: "Liên hệ DCM";
+        color: #48225e;
+        font: 600 14px/64px system-ui, sans-serif;
+        padding-inline-start: 16px;
+    }
+}
+@media screen and (max-width: 354px) {
+    body.home .dcm-floating-offer .dcm-discount-seal,
+    body.home .dcm-floating-offer a::before,
+    body.home .dcm-floating-offer a::after { display: none; }
+    body.home .dcm-floating-offer .dcm-code-stub { border-left: 0; }
+}
+
+/* Keep the cart visible at 320px, including a classic browser scrollbar. */
+@media screen and (max-width: 370px) {
+    body .dcm-store-header .dcm-storebar { column-gap: 4px; }
+    body .dcm-store-header .dcm-storebar .dcm-store-brand { padding-inline: 3px 5px; gap: 2px; }
+    body .dcm-store-header .dcm-catalog-menu summary { padding-inline: 5px; gap: 3px; font-size: 12px; }
+    body .dcm-store-header .dcm-catalog-menu summary svg { width: 16px; }
+}
+@media screen and (max-width: 600px) {
+    body.home #vcd-chat-root { --vcd-accent: #542475 !important; }
+    body.home #vcd-chat-root .vcd-chat-compose textarea,
+    body.home #vcd-chat-root .vcd-chat-name { font-size: 16px !important; }
+}
+@media screen and (min-width: 601px) and (max-width: 1250px) {
+    body.home .dcm-festival-cover {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        aspect-ratio: auto;
+        grid-template-columns: minmax(0,1.08fr) minmax(0,1fr) minmax(0,.92fr);
+        padding-inline: 3%;
+    }
+    body.home .dcm-festival-title h2 { font-size: clamp(31px, 4.8vw, 54px); }
+    body.home .dcm-festival-title > span { font-size: clamp(9px, 1.1vw, 12px); padding-inline: 5px; }
+    body.home a.dcm-festival-ticket { padding-inline: 8px; min-width: 88%; }
+    body.home .dcm-festival-ticket > strong { font-size: clamp(25px, 3.7vw, 46px); }
+    body.home .dcm-festival-devices { min-width: 0; }
+}
+@media screen and (min-width: 601px) and (max-width: 1023px) {
+    body .dcm-store-nav > .wrap {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        overflow-x: auto;
+        scrollbar-width: thin;
+    }
+    body .dcm-store-nav nav { flex: 1 0 auto; gap: 16px; margin-right: 0; }
+    body .dcm-store-nav .dcm-store-track { flex: none; }
+}
