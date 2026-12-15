@@ -1,0 +1,43 @@
+# Nhật ký sử dụng AI của nhóm DCM
+
+Bản nháp từ các lần làm việc thực tế với Codex. Khi nộp phần cá nhân, mỗi người chọn những việc chính mình đã thực hiện, bổ sung thời điểm và giải thích lại kết quả bằng lời của mình.
+
+## 1. Kiểm tra HTTPS
+
+**Câu hỏi.** Khi nhập địa chỉ HTTP, khách có tự chuyển sang HTTPS không?
+
+**Điểm thiếu.** Kiểm tra trang HTTPS mở được mới xác nhận chứng chỉ hoạt động. Trước khi sửa, máy chủ vẫn trả nội dung với mã 200 cho địa chỉ HTTP.
+
+**Cách đối chiếu và sửa.** Kiểm tra phản hồi đầu tiên của địa chỉ HTTP, bật chuyển hướng bắt buộc trong DirectAdmin rồi đo lại. Máy chủ trả 301 đến địa chỉ HTTPS. Trang đích trả 200. Có thể chạy lại bằng `python tests/check.py --live`.
+
+## 2. Xác nhận đơn hàng
+
+**Câu hỏi.** Vì sao thư đơn hàng tới quản trị viên trong khi người mua nhập email khác?
+
+**Điểm thiếu.** Chỉ đọc địa chỉ ở phần thông tin thanh toán dễ dẫn đến nhầm người nhận. Trạng thái Delivered trên Resend cũng chưa cho biết Gmail xếp thư vào thư mục nào.
+
+**Cách đối chiếu và sửa.** Mở chi tiết thư của đơn thử số 265, xem người nhận và địa chỉ trả lời. Đối chiếu hai dòng riêng trong nhật ký gửi thư. Một thư báo đơn mới cho quản trị viên, một thư cảm ơn gửi khách. Giữ nguyên luồng gửi riêng và chỉ xác nhận thư tới Hộp thư đến khi kiểm tra được tài khoản nhận. Không đưa dữ liệu khách vào kho mã.
+
+## 3. Kiểm tra giao diện
+
+**Câu hỏi.** Cách nào để ảnh, giá và nút liên hệ cùng hiển thị trên điện thoại?
+
+**Điểm thiếu.** Bản bố trí có hai nút mạng xã hội xếp trên nút chat che ảnh sản phẩm. Lần sửa đầu tiên ở 390 px còn bỏ sót lỗi giỏ hàng bị cắt tại 320 px. Trên máy tính bảng, tỷ lệ banner kết hợp chiều cao tối thiểu làm khối rộng hơn màn hình.
+
+**Cách đối chiếu và sửa.** Gom các nút thành một hàng, giảm khoảng cách trên header hẹp, cho banner co theo khung. Đo chiều rộng nội dung và chiều rộng hiển thị ở 16 kích thước. Tại 768 px, phần tràn giảm từ 166 px xuống 0. Ở 1024 px, phần tràn giảm từ 141 px xuống 0.
+
+## 4. Bộ nhớ đệm CSS
+
+**Câu hỏi.** Vì sao DirectAdmin báo tải lên thành công mà trình duyệt vẫn hiện giao diện cũ?
+
+**Điểm thiếu.** Thông báo tải lên chỉ xác nhận máy chủ nhận tệp. Đường dẫn CSS cũ có phiên bản cố định và thời gian lưu tối đa 604800 giây.
+
+**Cách đối chiếu và sửa.** Đối chiếu nội dung tệp tải xuống với bản vừa tải lên. Thêm bộ lọc cho riêng tệp dcm-design.css, dùng thời gian sửa tệp làm phiên bản. Kiểm tra lại đường dẫn trên trang thật và chạy sáu tình huống trong tests/style-version.php. Tệp CSS công khai sau cùng khớp từng byte với bản triển khai.
+
+## 5. Đo SEO
+
+**Câu hỏi.** Có đủ 20 bài trong sitemap thì đã đạt yêu cầu lập chỉ mục chưa?
+
+**Điểm thiếu.** Một URL có trong sitemap hoặc thẻ robots cho phép index vẫn có thể chưa xuất hiện trong kết quả Google.
+
+**Cách đối chiếu và sửa.** So khớp từng URL với post-sitemap.xml, kiểm tra tiêu đề, canonical, nội dung liên quan và nguồn ảnh. Giữ trạng thái Google Index ở mức chưa xác minh cho đến khi có kết quả Kiểm tra URL của Search Console cho từng bài.

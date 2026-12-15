@@ -1,0 +1,24 @@
+# Phần mềm và tư liệu DCM
+
+Danh sách ngày 15/12/2026. Sự hiện diện của tệp trên hosting không xác nhận dịch vụ đi kèm đã kết nối hay plugin đang kích hoạt.
+
+| Thành phần | Giấy phép hoặc tình trạng | Nguồn đối chiếu |
+|---|---|---|
+| WordPress | GPL 2 trở lên | [WordPress](https://wordpress.org/about/license/) |
+| WooCommerce | GPL 3 | [WooCommerce](https://wordpress.org/plugins/woocommerce/) |
+| Site Kit by Google | Apache 2.0 | [Site Kit](https://wordpress.org/plugins/google-site-kit/) |
+| Rank Math SEO | GPL 3 trở lên | [Rank Math](https://wordpress.org/plugins/seo-by-rank-math/) |
+| UpdraftPlus | GPL 3 trở lên | [UpdraftPlus](https://wordpress.org/plugins/updraftplus/) |
+| WP Mail SMTP | GPL 3 trở lên | [WP Mail SMTP](https://wordpress.org/plugins/wp-mail-smtp/) |
+| Contact Form 7 | GPL 2 trở lên | [Contact Form 7](https://wordpress.org/plugins/contact-form-7/) |
+| Akismet | GPL 2 trở lên | [Akismet](https://wordpress.org/plugins/akismet/) |
+| DCM Credits, DCM Login Limit, DCM Style Version | GPL 2 trở lên | Đầu tệp plugin và [LICENSE](../LICENSE) |
+| Giao diện Đẳng Cấp Mobile 3.27.1 và mã tích hợp đơn hàng | Giao diện tùy biến, chưa thấy khai báo License trong style.css | Bản phát triển cục bộ. Chỉ trích mã xử lý đơn để học tập. |
+| DCM File Policy và VCD Support Chat | Cần đối chiếu giấy phép riêng trước khi phân phối | Chưa đóng gói hai thành phần này trong kho |
+
+## Hình ảnh
+
+- [Bảng bài viết](../kiem-tra-20-bai.csv) có 20 ảnh khác nhau, tên tác giả, liên kết đến ảnh gốc và [điều kiện Pexels](https://www.pexels.com/license/).
+- [Bảng sản phẩm](../nguon-anh-san-pham.csv) có 24 dòng. Ba ảnh thuộc [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) và một ảnh thuộc [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Giữ tác giả, liên kết, giấy phép và ghi rõ thay đổi. Trang [Nguồn tư liệu](https://danhherlitt.id.vn/nguon-tu-lieu/) ghi nhận việc đặt ảnh lên nền trắng, đổi sang WebP và cắt ảnh Galaxy Buds FE. Kiểm tra điều kiện chia sẻ tương tự với ảnh đã chỉnh sửa.
+- 20 ảnh còn lại được đánh dấu chưa xác minh quyền đăng lại. Trước khi phân phối, cần xin phép hoặc thay bằng ảnh được phép sử dụng. Kho chỉ chứa liên kết nguồn và thông tin đối chiếu.
+- Giấy phép của plugin không tự động áp dụng cho ảnh, nhãn hiệu hoặc dịch vụ bên ngoài.
