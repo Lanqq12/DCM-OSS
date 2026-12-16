@@ -49,3 +49,11 @@ Bản nháp từ các lần làm việc thực tế với Codex. Khi nộp phầ
 **Điểm thiếu.** UpdraftPlus báo hoàn tất nhưng gói uploads chỉ có 6,23 KB. DirectAdmin đo thư mục gốc 34,76 MB. Trình xem gói nén hiện thư mục tháng 12 nhưng không thấy tệp ảnh bên trong.
 
 **Cách đối chiếu và sửa.** Tạo ZIP riêng từ năm thư mục nội dung rồi giải nén thử ở máy cục bộ. So 98 đường dẫn tệp đính kèm trong cơ sở dữ liệu với 98 tệp có trong ZIP. Kiểm tra các dòng dữ liệu trong SQLite vì Windows chặn thư viện máy chủ MariaDB. Giữ riêng kết quả kiểm tra dữ liệu và yêu cầu chạy lại toàn bộ website.
+
+## 7. Xác minh Gemini ngày 16/12/2026
+
+**Câu hỏi.** Website cũ có Gemini miễn phí, vì sao hộp chat hiện tại chỉ nhận tin nhắn?
+
+**Điểm thiếu.** Đọc mã VCD Support Chat và thấy chat nhân viên chưa đủ để kết luận kết nối Gemini chưa từng tồn tại. Cấu hình AI vẫn còn trong WordPress, trong khi bản giao diện đang chạy không có đoạn gọi Google.
+
+**Cách đối chiếu và sửa.** Kiểm tra loại gói qua Google AI Studio, bổ sung plugin đọc cấu hình cũ ở máy chủ và sửa điều kiện nhận diện lớp chat tích hợp trong giao diện. Dùng câu hỏi mẫu về ngân sách 5 triệu đồng, so hai mức giá nhận được với WooCommerce. Kiểm tra HTML của khách không có tab thử và không hiển thị khóa.

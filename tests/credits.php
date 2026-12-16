@@ -25,5 +25,5 @@ foreach (['admin'=>true, 'slug'=>'lien-he', 'loop'=>false, 'main'=>false] as $fi
     $GLOBALS[$field] = $original;
 }
 $body = dcm15_credits('DCM');
-check_credit(strpos($body,'DCM<section') === 0 && substr_count($body,'<li>') === 10 && strpos($body,'DCM Reading Guide') !== false, 'ten credits');
+check_credit(strpos($body,'DCM<section') === 0 && substr_count($body,'<li>') === 12 && strpos($body,'DCM Reading Guide') !== false && strpos($body,'Gemini API') !== false, 'twelve credits');
 check_credit(dcm15_credits($body) === $body, 'no duplicates');

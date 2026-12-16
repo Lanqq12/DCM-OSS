@@ -7,17 +7,17 @@
 | A1. Giao diện | Không tràn ngang ở 16 chiều rộng. Đã thử đóng ưu đãi và mở, đóng khung chat. | Thử thêm bằng điện thoại thật khi thuyết trình. |
 | A2. Chức năng | 24 sản phẩm, giỏ hàng, COD, phiếu mô phỏng, DCM5, tìm kiếm tin, bài liên quan, biểu mẫu liên hệ và liên kết Zalo, Facebook. | Lần này dừng trước khi đặt đơn và gửi biểu mẫu. |
 | A3. Nội dung | 20 bài có mô tả, một H1, H2, URL chuẩn, ảnh có ALT và ghi công. 20 URL có trong sitemap bài viết. Search Console báo 0/20 bài được lập chỉ mục khi kiểm tra ngày 16/12. | Kiểm tra lại sau khi Google thu thập dữ liệu. Rà nội dung kỹ thuật trước khi nộp. |
-| A4. Tùy biến | Kho chứa năm plugin DCM. Mục lục có 20 liên kết, chia bốn chủ đề. Trang nguồn đã hiện danh sách, phiên bản CSS đổi theo tệp. GA4 đã liên kết với Search Console và ghi nhận hai lượt xem thử. | Theo dõi số liệu sau khi Google xử lý. |
+| A4. Tùy biến | Kho chứa sáu plugin DCM. Mục lục có 20 liên kết, chia bốn chủ đề. Trang nguồn đã hiện danh sách, phiên bản CSS đổi theo tệp. GA4 đã liên kết với Search Console và ghi nhận hai lượt xem thử. | Theo dõi số liệu sau khi Google xử lý. |
 | B5. Tên miền | HTTP chuyển hướng 301 sang HTTPS. Trang đích tên miền chính trả 200. | Duy trì gia hạn chứng chỉ. |
 | B6. Git | Kho cục bộ có README, LICENSE, .gitignore và mã kiểm thử. | Chưa có link GitHub được xác nhận. Cần đóng góp thật của từng người qua nhiều tuần. |
 | B7. Giấy phép | Có bảng nguồn cho bài viết, sản phẩm và danh sách phần mềm. | 20 ảnh danh mục chưa rõ quyền dùng lại. Giao diện thiếu thông tin giấy phép chính thức. |
 | B8. Bảo mật | Đã thử logic giới hạn đăng nhập, thu hồi hai khóa cũ và [đọc lại 58 bảng cùng 14.879 tệp](khoi-phuc.md). WordPress báo lõi 7.2 là bản mới nhất khi kiểm tra. | Cần khởi chạy bản thử với MariaDB và đối chiếu cập nhật của từng plugin. Chưa kiểm chứng độ mạnh mật khẩu. |
 | B9. Tốc độ | PageSpeed điện thoại 98/100, máy tính 99/100. Có robots.txt và sitemap. | Kết quả là một lần đo, sẽ thay đổi theo điều kiện. |
-| C10. AI | Có 6 tình huống kèm cách kiểm tra và sửa. | Mỗi cá nhân ghi lại tối thiểu 3 lần mình thực sự sử dụng AI. |
+| C10. AI | Có 7 tình huống kèm cách kiểm tra và sửa. | Mỗi cá nhân ghi lại tối thiểu 3 lần mình thực sự sử dụng AI. |
 | C11. Vấn đáp | Có bài trình bày và hướng dẫn 5 vai trò. | Điền họ tên, lớp và MSSV thật, tự giải thích phần phụ trách. |
 | C12. Thao tác | Có bài thực hành WordPress, WooCommerce và Git. | Mỗi thành viên luyện thao tác trong 10 phút và kiểm tra kết quả. |
 
-Không tính điểm cộng cho chat hỗ trợ khi chưa có bằng chứng tích hợp AI. Chưa xác nhận có pull request cho dự án bên ngoài.
+Đã thử [tư vấn Gemini trực tiếp](gemini.md) trong khung VCD Chat của quản trị viên. Giảng viên quyết định điểm cộng. Chưa xác nhận có pull request cho dự án bên ngoài.
 
 ## Kết quả đo trang chủ
 
@@ -40,7 +40,7 @@ Tạo giỏ khách tạm thời, thêm một sản phẩm giá 549.000 đồng. 
 
 ## Thử mã tùy chỉnh
 
-Các hàm PHP được chạy riêng bằng PHP WebAssembly với hàm WordPress giả lập. Bảy tình huống đăng nhập, bảy tình huống ghi nguồn, sáu tình huống phiên bản CSS, mười tình huống thống kê và mười tình huống mục lục đều đạt. Tổng cộng 40 tình huống. Mỗi tệp thử cũng hỗ trợ PHP CLI. Kết quả này chỉ kiểm tra logic cô lập.
+Các hàm PHP được chạy riêng bằng PHP WebAssembly với hàm WordPress giả lập. Bảy tình huống đăng nhập, bảy tình huống ghi nguồn, sáu tình huống phiên bản CSS, mười tình huống thống kê và mười tình huống mục lục đều đạt. Thêm 15 tình huống Gemini, tổng cộng 55 tình huống. Mỗi tệp thử cũng hỗ trợ PHP CLI. Kết quả này chỉ kiểm tra logic cô lập.
 
 ## Kiểm tra Google ngày 16/12/2026
 

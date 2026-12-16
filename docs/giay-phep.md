@@ -12,9 +12,11 @@ Cập nhật ngày 16/12/2026. Sự hiện diện của tệp trên hosting khô
 | WP Mail SMTP | GPL 3 trở lên | [WP Mail SMTP](https://wordpress.org/plugins/wp-mail-smtp/) |
 | Contact Form 7 | GPL 2 trở lên | [Contact Form 7](https://wordpress.org/plugins/contact-form-7/) |
 | Akismet | GPL 2 trở lên | [Akismet](https://wordpress.org/plugins/akismet/) |
-| DCM Credits, DCM Login Limit, DCM Style Version, DCM Analytics, DCM Reading Guide | GPL 2 trở lên | Đầu tệp plugin và [LICENSE](../LICENSE) |
+| DCM Credits, DCM Login Limit, DCM Style Version, DCM Analytics, DCM Reading Guide, DCM Gemini | GPL 2 trở lên | Đầu tệp plugin và [LICENSE](../LICENSE) |
 | Giao diện Đẳng Cấp Mobile 3.27.1 và mã tích hợp đơn hàng | Giao diện tùy biến, chưa thấy khai báo License trong style.css | Bản phát triển cục bộ. Chỉ trích mã xử lý đơn để học tập. |
 | DCM File Policy | Chưa thấy khai báo giấy phép trong tệp chính | Plugin bắt buộc, không phân phối trong kho |
+| VCD Support Chat 1.0.0 | GPL phiên bản 2 trở lên | Khai báo License trong support-chat/vcd-support-chat.php của giao diện |
+| Google Gemini API | Dịch vụ bên ngoài, điều khoản riêng | [Điều khoản](https://ai.google.dev/gemini-api/terms) và [bảng giá](https://ai.google.dev/gemini-api/docs/pricing) |
 | Hello Dolly | Chưa thấy khai báo trong tệp cài đặt | [Trang plugin](https://wordpress.org/plugins/hello-dolly/) |
 
 Dịch vụ Google Analytics tuân theo [điều khoản tại Việt Nam](https://marketingplatform.google.com/about/analytics/terms/vn/). Mã tích hợp trong kho có giấy phép riêng như bảng trên.
@@ -30,4 +32,4 @@ Dịch vụ Google Analytics tuân theo [điều khoản tại Việt Nam](https
 
 - Đang bật trong danh sách plugin thông thường gồm WooCommerce, Rank Math, Site Kit, UpdraftPlus và WP Mail SMTP. Akismet, Contact Form 7 và Hello Dolly đang tắt.
 - Giao diện đang dùng là Đẳng Cấp Mobile 3.27.1. Không đưa giao diện đầy đủ vào kho khi chưa xác minh giấy phép.
-- Sau khi thêm mục lục, nhóm có năm plugin trong kho. Trên hosting còn có DCM File Policy. Nút chat trên giao diện chưa đủ để chứng minh dùng AI hoặc một plugin cụ thể.
+- Kho có sáu plugin tùy chỉnh. Hosting còn có DCM File Policy. VCD Support Chat nằm trong giao diện. DCM Gemini gắn thêm một tab riêng vào hộp chat cho quản trị viên.
