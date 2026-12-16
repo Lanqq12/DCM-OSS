@@ -71,3 +71,11 @@ Bài thử so sánh hai điện thoại qua luồng khách nhận được giá 
 **Điểm thiếu.** Lần so sánh đầu tiên dùng riêng gói phát hành trên kho plugin, nên báo khác hai tệp Hello Dolly và Akismet đi kèm WordPress. Phiên bản của bản sao cũng có thể khác phiên bản hiện tại trên hosting.
 
 **Cách đối chiếu và sửa.** So tiếp hai tệp với mã kiểm tra của WordPress 7.2 và xác nhận cả hai khớp. Tách kết quả kiểm tra bản sao, kết quả trên trang công khai và tình trạng triển khai. Viết bài thử để có thể kiểm tra lại mà không phải tải bản sao chứa dữ liệu riêng lên dịch vụ bên ngoài.
+
+## 10. Kết nối Site Kit ngày 16/12/2026
+
+**Câu hỏi.** Trang đã có GA4. Làm thế nào để xem số liệu trong WordPress và vẫn để khách quyết định việc đo lượt xem?
+
+**Điểm cần kiểm tra.** Trình hướng dẫn Site Kit đề xuất tự bật theo dõi chuyển đổi. Nếu cả Site Kit và DCM cùng chèn thẻ, mỗi lượt truy cập có thể được ghi hai lần hoặc bị ghi trước khi khách đồng ý.
+
+**Cách làm.** Chọn lại đúng luồng đang dùng, để Site Kit hiển thị báo cáo và dùng DCM Analytics quản lý việc tải thẻ. Kiểm tra ba dịch vụ trong WordPress, so mã trên trang công khai, thử giỏ có hàng và thử logic từ chối, thu hồi trên máy cá nhân. Đã thêm sáu tình huống PHP cho phần thiết lập Site Kit.

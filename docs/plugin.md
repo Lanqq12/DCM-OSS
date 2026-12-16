@@ -23,7 +23,7 @@
 
 Trước khi cập nhật, DirectAdmin tạo bản sao cơ sở dữ liệu và thiết lập lúc 13 giờ 04 (845,93 KB). Bản nén riêng của ba thư mục cũ có dung lượng 18,23 MB. Cả hai nằm trong thư mục backups ngoài public_html. Bản sao mới chưa được thử khôi phục. Site Kit có 43 tệp của phiên bản cũ không thuộc bản phát hành mới. Đã chuyển thư mục cũ ra ngoài web trước khi giải nén. Hai plugin còn lại không có tệp bị loại theo danh sách của WordPress.org.
 
-Sau cập nhật, wp-admin vẫn báo 5 plugin thường đang bật, 3 đang tắt và 7 plugin bắt buộc. Resend vẫn là dịch vụ gửi thư được cấu hình. Gỡ lỗi sự kiện ghi nhận 0 mục, tùy chọn ghi lỗi gửi thư đang bật. Chưa gửi email thử sau cập nhật. Site Kit hiển thị bước đăng nhập Google. Mã nguồn trang chủ có một khối xin phép thống kê, một mã GA4 duy nhất và không có thẻ tải trực tiếp thư viện Google trước khi khách lựa chọn.
+Sau cập nhật, wp-admin vẫn báo 5 plugin thường đang bật, 3 đang tắt và 7 plugin bắt buộc. Resend vẫn là dịch vụ gửi thư được cấu hình. Gỡ lỗi sự kiện ghi nhận 0 mục, tùy chọn ghi lỗi gửi thư đang bật. Ở bước này Site Kit còn hiển thị yêu cầu đăng nhập Google. Kết quả sau khi liên kết và gửi thử được ghi bên dưới. Mã nguồn trang chủ có một khối xin phép thống kê, một mã GA4 duy nhất và không có thẻ tải trực tiếp thư viện Google trước khi khách lựa chọn.
 
 ## Kiểm tra trực tiếp trong quản trị
 
@@ -31,7 +31,7 @@ Trang Cập nhật cho biết WordPress 7.2 và các bản dịch đã mới nh�
 
 | Plugin bắt buộc | Phiên bản trong wp-admin |
 |---|---|
-| DCM Analytics | 1.0.0 |
+| DCM Analytics | 1.0.0 khi kiểm kê, sau đó nâng lên 1.1.0 |
 | DCM Credits | 1.1.1 |
 | DCM File Policy | Không khai báo phiên bản |
 | DCM Gemini • Tư vấn sản phẩm | 2.0.2 |
@@ -41,7 +41,15 @@ Trang Cập nhật cho biết WordPress 7.2 và các bản dịch đã mới nh�
 
 UpdraftPlus hiển thị hai bản sao, lần gần nhất báo thành công lúc 11 giờ 07 phút 39 giây. Cả tệp và cơ sở dữ liệu đều chưa có lịch sao lưu tự động. Xem [phạm vi đã kiểm tra và bản sao bổ sung](khoi-phuc.md).
 
-Site Kit đã kích hoạt nhưng tài khoản quản trị hiện tại vẫn thấy nút Đăng nhập bằng Google. DCM Analytics là plugin riêng, tải thẻ GA4 sau khi khách đồng ý. Không chèn thêm một thẻ GA4 trùng lặp khi thiết lập Site Kit. Đã mở riêng Search Console bằng tài khoản có quyền trên thuộc tính HTTPS.
+## Kết nối Site Kit
+
+Trong **Site Kit → Cài đặt → Connected Services**, Search Console, Analytics và PageSpeed Insights đều báo Connected. Thuộc tính Search Console là https://danhherlitt.id.vn/. Analytics sử dụng lại luồng GA4 hiện có. Trong Analytics, kiểm tra dòng “Snippet is not inserted”. Đo lường nâng cao và đo chuyển đổi tự động đang tắt.
+
+DCM Analytics 1.1.0 giữ hai tùy chọn useSnippet và enabled của phần theo dõi chuyển đổi ở giá trị false khi đọc và lưu thiết lập. Vì vậy, bật chèn thẻ trong giao diện Site Kit sẽ không có hiệu lực khi plugin DCM đang giữ cấu hình này. Mọi thay đổi cách thu thập cần kiểm tra lại lựa chọn của khách và số thẻ thực tế. Xem [bảng thử từng nhóm trang](doi-chieu.md#site-kit-và-quyền-riêng-tư).
+
+## Thử gửi thư sau nâng cấp
+
+Đã gửi một thư thử bằng WP Mail SMTP qua Resend đến địa chỉ thử được phép. WordPress báo DKIM đạt và cảnh báo MX, SPF, DMARC. Truy vấn DNS công khai tìm thấy MX và SPF ở send.notify.danhherlitt.id.vn qua CNAME. Chưa thấy DMARC tại tên miền chính và tên miền phụ notify. Đã giữ nguyên DNS. Chưa kiểm chứng thư mới trong hộp thư đích. Thử nghiệm này không tạo đơn hàng.
 
 ## Tính toàn vẹn
 

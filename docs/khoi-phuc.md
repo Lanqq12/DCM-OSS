@@ -39,3 +39,9 @@ Bản sao gốc vẫn giữ nguyên. Thư mục 20261216-1107-plus-21b52d1 chứ
 Thư mục cục bộ `20261216-1107-plus-plugins` nằm trong DCM-Backups của tài khoản Windows đã tạo bản sao. Nó giữ dữ liệu lúc 11 giờ 07 và sáu plugin tùy chỉnh như bản bổ sung trên. Ba thư mục Rank Math, Site Kit và WP Mail SMTP được thay bằng mã đã tải lại từ hosting sau khi nâng cấp. Gói nội dung có 14.946 tệp. Toàn bộ 4.323 tệp thuộc ba plugin khớp SHA-256 của WordPress.org. Đã kiểm tra giải mã và SHA-256 của cả hai tệp bằng Restore-DCM.ps1.
 
 Bản ghép không chứa thay đổi cơ sở dữ liệu sau 11 giờ 07. DirectAdmin còn có bản sao dữ liệu riêng lúc 13 giờ 04, ngay trước khi nâng cấp. Chưa thử khởi động WordPress với MariaDB từ các bản này. Khi phục hồi thực tế, chọn đúng cặp dữ liệu và mã cùng thời điểm để tránh mất đơn mới.
+
+## Bản bổ sung sau khi kết nối Site Kit
+
+Thư mục riêng `20261216-1107-plus-sitekit` kế thừa bản `20261216-1107-plus-plugins`, thay đúng tệp mu-plugins/dcm-analytics.php bằng bản 1.1.0. Đã kiểm tra SHA-256 của mã mới, kiểm tra lại 4.323 tệp của ba plugin và dùng Restore-DCM.ps1 xác nhận cả hai khối dữ liệu mã hóa. Tổng số tệp nội dung vẫn là 14.946.
+
+Bản này sử dụng dữ liệu lúc 11 giờ 07, không lưu phiên cấp quyền Site Kit vừa hoàn thành. Khi phục hồi, kiểm tra lại ba dịch vụ trong quản trị trước khi dùng. Không khôi phục cơ sở dữ liệu cũ lên cửa hàng đang chạy để chỉ cập nhật một tệp mã.

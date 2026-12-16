@@ -7,13 +7,13 @@
 | A1. Giao diện | Không tràn ngang ở 16 chiều rộng. Đã thử đóng ưu đãi và mở, đóng khung chat. | Thử thêm bằng điện thoại thật khi thuyết trình. |
 | A2. Chức năng | 24 sản phẩm, giỏ hàng, COD, phiếu mô phỏng, DCM5, tìm kiếm tin, bài liên quan, biểu mẫu liên hệ và liên kết Zalo, Facebook. | Lần này dừng trước khi đặt đơn và gửi biểu mẫu. |
 | A3. Nội dung | 20 bài có mô tả, một H1, H2, URL chuẩn, ảnh có ALT và ghi công. 20 URL có trong sitemap bài viết. Search Console đã phát hiện 20/20 bài. Số bài được lập chỉ mục là 0/20 khi kiểm tra chiều 16/12. | Kiểm tra lại sau khi Google thu thập dữ liệu. Rà nội dung kỹ thuật trước khi nộp. |
-| A4. Tùy biến | Kho chứa sáu plugin DCM. Mục lục có 20 liên kết, chia bốn chủ đề. Trang nguồn đã hiện danh sách, phiên bản CSS đổi theo tệp. GA4 đã liên kết với Search Console và ghi nhận hai lượt xem thử. | Site Kit trong wp-admin vẫn yêu cầu đăng nhập Google. Tránh gắn trùng thẻ GA4. |
+| A4. Tùy biến | Kho chứa sáu plugin DCM. Mục lục có 20 liên kết, chia bốn chủ đề. Trang nguồn đã hiện danh sách, phiên bản CSS đổi theo tệp. GA4 đã liên kết với Search Console và ghi nhận hai lượt xem thử. | [Site Kit](plugin.md) đã kết nối ba dịch vụ. Kiểm tra lại lựa chọn thống kê khi nâng cấp. |
 | B5. Tên miền | HTTP chuyển hướng 301 sang HTTPS. Trang đích tên miền chính trả 200. | Duy trì gia hạn chứng chỉ. |
 | B6. Git | Kho cục bộ có README, LICENSE, .gitignore và mã kiểm thử. | Chưa có link GitHub được xác nhận. Cần đóng góp thật của từng người qua nhiều tuần. |
 | B7. Giấy phép | Có bảng nguồn cho bài viết, sản phẩm và danh sách phần mềm. | 20 ảnh danh mục chưa rõ quyền dùng lại. Giao diện thiếu thông tin giấy phép chính thức. |
 | B8. Bảo mật | Đã thử logic giới hạn đăng nhập, thu hồi hai khóa cũ và [đọc lại 58 bảng cùng 14.879 tệp](khoi-phuc.md). Đã đối chiếu [11.582 tệp của 8 plugin](plugin.md) trước cập nhật. WordPress báo lõi 7.2 là bản mới nhất khi kiểm tra. Đã cập nhật Rank Math, Site Kit và WP Mail SMTP, kiểm tra lại cả ba phiên bản trong wp-admin. | Còn khởi chạy bản thử với MariaDB. Chưa kiểm chứng độ mạnh mật khẩu. |
 | B9. Tốc độ | PageSpeed điện thoại 98/100, máy tính 99/100. Có robots.txt và sitemap. | Kết quả là một lần đo, sẽ thay đổi theo điều kiện. |
-| C10. AI | Có 9 tình huống kèm cách kiểm tra và sửa. | Mỗi cá nhân ghi lại tối thiểu 3 lần mình thực sự sử dụng AI. |
+| C10. AI | Có 10 tình huống kèm cách kiểm tra và sửa. | Mỗi cá nhân ghi lại tối thiểu 3 lần mình thực sự sử dụng AI. |
 | C11. Vấn đáp | Có bài trình bày và hướng dẫn 5 vai trò. | Điền họ tên, lớp và MSSV thật, tự giải thích phần phụ trách. |
 | C12. Thao tác | Có bài thực hành WordPress, WooCommerce và Git. | Mỗi thành viên luyện thao tác trong 10 phút và kiểm tra kết quả. |
 
@@ -40,7 +40,7 @@ Tạo giỏ khách tạm thời, thêm một sản phẩm giá 549.000 đồng. 
 
 ## Thử mã tùy chỉnh
 
-Các hàm PHP được chạy riêng bằng PHP WebAssembly với hàm WordPress giả lập. Bảy tình huống đăng nhập, bảy tình huống ghi nguồn, sáu tình huống phiên bản CSS, mười tình huống thống kê và mười tình huống mục lục đều đạt. Thêm 31 tình huống Gemini, tổng cộng 71 tình huống. Mỗi tệp thử cũng hỗ trợ PHP CLI. Kết quả này chỉ kiểm tra logic cô lập.
+Các hàm PHP được chạy riêng bằng PHP WebAssembly với hàm WordPress giả lập. Bảy tình huống đăng nhập, bảy tình huống ghi nguồn, sáu tình huống phiên bản CSS, 16 tình huống thống kê và mười tình huống mục lục đều đạt. Thêm 31 tình huống Gemini, tổng cộng 77 tình huống. Mỗi tệp thử cũng hỗ trợ PHP CLI. Kết quả này chỉ kiểm tra logic cô lập.
 
 ## Kiểm tra Google ngày 16/12/2026
 
@@ -58,8 +58,22 @@ Ngày 16/12/2026, Search Console xác nhận đưa trang Tin tức vào hàng đ
 
 ## Kiểm tra lại sau khi cập nhật plugin
 
-Ngày 16/12, trang chủ trả HTTP 200, danh mục công khai có 24 sản phẩm. Mã DCM5 giảm 27.450 đồng trên giỏ khách 549.000 đồng. Giỏ còn 521.550 đồng, hiển thị cả COD và phiếu mô phỏng. Đã bỏ sản phẩm thử và kiểm tra giỏ trống. Không phát sinh đơn hoặc email thử mới.
+Ngày 16/12, trang chủ trả HTTP 200, danh mục công khai có 24 sản phẩm. Mã DCM5 giảm 27.450 đồng trên giỏ khách 549.000 đồng. Giỏ còn 521.550 đồng, hiển thị cả COD và phiếu mô phỏng. Đã bỏ sản phẩm thử và kiểm tra giỏ trống. Thao tác với giỏ không phát sinh đơn hay thư báo đơn. Đã gửi riêng một thư thử bằng WP Mail SMTP.
 
-Cả 71 phép thử logic đều đạt. Trong phiên khách, DCM từ chối gửi câu hỏi cho Gemini khi thiếu xác nhận và từ chối câu có email mẫu. Tra cứu tại cửa hàng trả về ba mẫu còn hàng dưới 5 triệu. Lần kiểm tra này không gửi câu hỏi mới đến Google.
+Trước khi kết nối Site Kit, cả 71 phép thử logic đều đạt. Trong phiên khách, DCM từ chối gửi câu hỏi cho Gemini khi thiếu xác nhận và từ chối câu có email mẫu. Tra cứu tại cửa hàng trả về ba mẫu còn hàng dưới 5 triệu. Lần kiểm tra này không gửi câu hỏi mới đến Google.
 
 Search Console ghi nhận hai sitemap đã được đọc thành công ngày 16/12. Báo cáo Trang cập nhật đến 11/12 chỉ liệt kê trang chủ trong phần đã lập chỉ mục. Mục /sitemap.xml gửi ngày 09/12 báo không thể tìm nạp, khác với hai sơ đồ đang dùng. Không cộng các URL của các sơ đồ và không dùng báo cáo cũ để thay thế kết quả từng bài.
+
+## Site Kit và quyền riêng tư
+
+Ngày 16/12/2026, [Site Kit trong WordPress](https://danhherlitt.id.vn/wp-admin/admin.php?page=googlesitekit-settings) hiển thị ba dịch vụ đã kết nối. Search Console dùng thuộc tính HTTPS của DCM. Analytics dùng luồng GA4 hiện có. PageSpeed Insights cung cấp báo cáo tốc độ. Hai lượt xem thử đã ghi nhận ở trên thuộc lần thử GA4 trước khi hoàn tất Site Kit.
+
+| Phạm vi | Sau khi kết nối |
+|---|---|
+| Trang chủ, cửa hàng, tin tức và iPhone 16 | Mỗi trang chứa đúng một đoạn mã xin phép, khớp mã nguồn cục bộ. HTML không chèn trực tiếp thư viện Google Analytics. |
+| Chính sách bảo mật | Khách có thể đổi lựa chọn. Trang này không gửi lượt xem qua thẻ DCM. |
+| Tài khoản, liên hệ, giỏ hàng, tra cứu đơn | Không có mã GA4 hay thư viện đo lường trong HTML trả về. |
+| Thanh toán | Với giỏ trống, WooCommerce chuyển về giỏ. Khi thêm một sản phẩm thử, trang thanh toán trả HTTP 200, có trường thanh toán, hỗ trợ COD và phiếu mô phỏng, không có thẻ GA4. Đã xóa sản phẩm thử, giỏ còn 0 món. |
+| Kiểm thử cục bộ | 77 phép thử PHP đạt. Bài thử Node.js kiểm tra từ chối, thu hồi, trình duyệt chặn lưu lựa chọn, chống nạp trùng và bỏ tham số trên URL. |
+
+Bài thử HTML không đo lượt xem trên máy chủ Google. Để trình bày, mở cửa sổ khách, đồng ý thống kê và xem báo cáo Thời gian thực trong Analytics. Người đang đăng nhập WordPress được loại khỏi thống kê.

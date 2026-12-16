@@ -2,10 +2,28 @@
 /**
  * Plugin Name: DCM Analytics
  * Description: Đo lượt xem công khai sau khi khách đồng ý. Không theo dõi đơn hàng hoặc tài khoản.
- * Version: 1.0.0
+ * Version: 1.1.0
  * License: GPL-2.0-or-later
  */
 defined('ABSPATH') || exit;
+
+// Site Kit supplies reports. DCM loads the only tag after the visitor opts in.
+// Leave the account, property, stream and other service settings intact.
+foreach ([
+    'googlesitekit_analytics-4_settings' => 'useSnippet',
+    'googlesitekit_conversion_tracking' => 'enabled',
+] as $dcm16_option => $dcm16_flag) {
+    $dcm16_guard = static function ($value) use ($dcm16_flag) {
+        if (is_array($value)) {
+            $value[$dcm16_flag] = false;
+        }
+        return $value;
+    };
+    foreach (['option_', 'default_option_', 'sanitize_option_'] as $dcm16_prefix) {
+        add_filter($dcm16_prefix . $dcm16_option, $dcm16_guard, 1000);
+    }
+}
+unset($dcm16_option, $dcm16_flag, $dcm16_guard, $dcm16_prefix);
 
 function dcm16_ga_scope() {
     if (is_admin() || is_user_logged_in() || is_preview() || is_search() || is_404()
