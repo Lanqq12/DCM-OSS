@@ -1,6 +1,6 @@
 # Phần mềm và tư liệu DCM
 
-Danh sách ngày 15/12/2026. Sự hiện diện của tệp trên hosting không xác nhận dịch vụ đi kèm đã kết nối hay plugin đang kích hoạt.
+Cập nhật ngày 16/12/2026. Sự hiện diện của tệp trên hosting không xác nhận dịch vụ đi kèm đã kết nối hay plugin đang kích hoạt.
 
 | Thành phần | Giấy phép hoặc tình trạng | Nguồn đối chiếu |
 |---|---|---|
@@ -12,9 +12,11 @@ Danh sách ngày 15/12/2026. Sự hiện diện của tệp trên hosting không
 | WP Mail SMTP | GPL 3 trở lên | [WP Mail SMTP](https://wordpress.org/plugins/wp-mail-smtp/) |
 | Contact Form 7 | GPL 2 trở lên | [Contact Form 7](https://wordpress.org/plugins/contact-form-7/) |
 | Akismet | GPL 2 trở lên | [Akismet](https://wordpress.org/plugins/akismet/) |
-| DCM Credits, DCM Login Limit, DCM Style Version | GPL 2 trở lên | Đầu tệp plugin và [LICENSE](../LICENSE) |
+| DCM Credits, DCM Login Limit, DCM Style Version, DCM Analytics | GPL 2 trở lên | Đầu tệp plugin và [LICENSE](../LICENSE) |
 | Giao diện Đẳng Cấp Mobile 3.27.1 và mã tích hợp đơn hàng | Giao diện tùy biến, chưa thấy khai báo License trong style.css | Bản phát triển cục bộ. Chỉ trích mã xử lý đơn để học tập. |
 | DCM File Policy và VCD Support Chat | Cần đối chiếu giấy phép riêng trước khi phân phối | Chưa đóng gói hai thành phần này trong kho |
+
+Dịch vụ Google Analytics tuân theo [điều khoản tại Việt Nam](https://marketingplatform.google.com/about/analytics/terms/vn/). Mã tích hợp trong kho có giấy phép riêng như bảng trên.
 
 ## Hình ảnh
 

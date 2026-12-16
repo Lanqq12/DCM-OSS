@@ -1,4 +1,4 @@
-# Đối chiếu bài thực hành ngày 15/12/2026
+# Đối chiếu bài thực hành ngày 16/12/2026
 
 [Tiêu chí của giảng viên](https://docs.google.com/document/d/1lE_g0rQFqdlcMNwj2eJWfI4DDyoX18SG/edit) · [Website](https://danhherlitt.id.vn/)
 
@@ -6,8 +6,8 @@
 |---|---|---|
 | A1. Giao diện | Không tràn ngang ở 16 chiều rộng. Đã thử đóng ưu đãi và mở, đóng khung chat. | Thử thêm bằng điện thoại thật khi thuyết trình. |
 | A2. Chức năng | 24 sản phẩm, giỏ hàng, COD, phiếu mô phỏng, DCM5, tìm kiếm tin, bài liên quan, biểu mẫu liên hệ và liên kết Zalo, Facebook. | Lần này dừng trước khi đặt đơn và gửi biểu mẫu. |
-| A3. Nội dung | 20 bài có mô tả, một H1, H2, URL chuẩn, ảnh có ALT và ghi công. 20 URL có trong sitemap bài viết. | Kiểm tra Google Index từng URL. Rà nội dung kỹ thuật trước khi nộp. |
-| A4. Tùy biến | Kho chứa ba plugin DCM. Trang nguồn đã hiện danh sách, phiên bản CSS đổi theo tệp. Có dấu hiệu Site Kit trên trang. | Kiểm tra kết nối Search Console và GA4 trong tài khoản quản trị. |
+| A3. Nội dung | 20 bài có mô tả, một H1, H2, URL chuẩn, ảnh có ALT và ghi công. 20 URL có trong sitemap bài viết. Search Console báo 0/20 bài được lập chỉ mục khi kiểm tra ngày 16/12. | Kiểm tra lại sau khi Google thu thập dữ liệu. Rà nội dung kỹ thuật trước khi nộp. |
+| A4. Tùy biến | Kho chứa bốn plugin DCM. Trang nguồn đã hiện danh sách, phiên bản CSS đổi theo tệp. GA4 đã liên kết với Search Console và ghi nhận hai lượt xem thử. | Theo dõi số liệu sau khi Google xử lý. |
 | B5. Tên miền | HTTP chuyển hướng 301 sang HTTPS. Trang đích tên miền chính trả 200. | Duy trì gia hạn chứng chỉ. |
 | B6. Git | Kho cục bộ có README, LICENSE, .gitignore và mã kiểm thử. | Chưa có link GitHub được xác nhận. Cần đóng góp thật của từng người qua nhiều tuần. |
 | B7. Giấy phép | Có bảng nguồn cho bài viết, sản phẩm và danh sách phần mềm. | 20 ảnh danh mục chưa rõ quyền dùng lại. Giao diện thiếu thông tin giấy phép chính thức. |
@@ -40,8 +40,12 @@ Tạo giỏ khách tạm thời, thêm một sản phẩm giá 549.000 đồng. 
 
 ## Thử mã tùy chỉnh
 
-Các hàm PHP được chạy riêng bằng PHP WebAssembly với hàm WordPress giả lập. Bảy tình huống đăng nhập, bảy tình huống ghi nguồn và sáu tình huống phiên bản CSS đều đạt. Mỗi tệp thử cũng hỗ trợ PHP CLI. Kết quả này chỉ kiểm tra logic cô lập.
+Các hàm PHP được chạy riêng bằng PHP WebAssembly với hàm WordPress giả lập. Bảy tình huống đăng nhập, bảy tình huống ghi nguồn, sáu tình huống phiên bản CSS và mười tình huống thống kê đều đạt. Mỗi tệp thử cũng hỗ trợ PHP CLI. Kết quả này chỉ kiểm tra logic cô lập.
 
-## Kiểm tra Google
+## Kiểm tra Google ngày 16/12/2026
 
-Mở [robots.txt](https://danhherlitt.id.vn/robots.txt), [sitemap tổng](https://danhherlitt.id.vn/sitemap_index.xml) và [sitemap bài](https://danhherlitt.id.vn/post-sitemap.xml). Dùng đúng thuộc tính tên miền trong Search Console. Đối chiếu URL chuẩn của từng dòng trong CSV bằng Kiểm tra URL. Chỉ đánh dấu đã lập chỉ mục nếu Google xác nhận. Trong GA4, kiểm tra đúng luồng dữ liệu của tên miền và xem một lượt mở thử từ trình duyệt khách ở báo cáo thời gian thực.
+Đã kiểm tra từng URL trong [bảng 20 bài](../kiem-tra-20-bai.csv) trên thuộc tính HTTPS của cửa hàng. Cả 20 bài trả HTTP 200, có URL chuẩn khớp và nằm trong [sitemap bài viết](https://danhherlitt.id.vn/post-sitemap.xml). Tại thời điểm kiểm tra, Google chưa biết 20 URL này.
+
+Google đã tiếp nhận [sitemap tổng](https://danhherlitt.id.vn/sitemap_index.xml) và sitemap bài viết. Báo cáo ghi nhận 68 URL trong sơ đồ tổng và 22 URL trong sơ đồ bài viết, các nhóm này có thể trùng nhau. Google đã nhận yêu cầu lập chỉ mục riêng cho bài hướng dẫn mua và theo dõi đơn. Khi kiểm tra lại, dùng công cụ Kiểm tra URL trong Search Console và ghi ngày của kết quả mới.
+
+GA4 đã liên kết với Search Console. Trong báo cáo thời gian thực, một trình duyệt khách đồng ý thống kê đã tạo hai lượt xem, gồm trang chủ và bài về RAM. Người dùng có thể thay đổi lựa chọn trên [trang bảo mật](https://danhherlitt.id.vn/chinh-sach-bao-mat/). Lần thử này không đo giao dịch mua.

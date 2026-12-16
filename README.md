@@ -17,6 +17,7 @@
 | [dcm-login-limit.php](mu-plugins/dcm-login-limit.php) | Dùng bộ lọc authenticate. Tạm chặn lần tiếp theo sau 5 lần sai trong 15 phút theo cặp tài khoản và IP. Tên đăng nhập và email của cùng người dùng dùng chung ID. |
 | [dcm-credits.php](mu-plugins/dcm-credits.php) | Bổ sung danh sách giấy phép vào nội dung chính của trang nguon-tu-lieu. Không chèn lặp. |
 | [dcm-style-version.php](mu-plugins/dcm-style-version.php) | Đổi phiên bản URL của dcm-design.css theo thời gian sửa để trình duyệt nhận bản cập nhật. |
+| [dcm-analytics.php](mu-plugins/dcm-analytics.php) | Chỉ nạp Google Analytics 4 khi khách đồng ý ở trang công khai. Có thể thay đổi lựa chọn trong chính sách bảo mật. |
 | [mobile-dock.css](theme/mobile-dock.css) | Gộp ưu đãi và nút liên hệ ở cạnh dưới trang chủ trên điện thoại. Chỉnh bố cục menu và banner trên màn hình hẹp. |
 | [dcm-orders.php](examples/dcm-orders.php) | Trích mã WooCommerce từ giao diện DCM 3.27.1 để học cách xử lý trạng thái, thanh toán thử và email. Phụ thuộc dcm_feature_url của giao diện. Không cài riêng hay nạp lần thứ hai. |
 
@@ -30,6 +31,7 @@ Các bài thử PHP độc lập dùng hàm mô phỏng WordPress. Chạy từ t
 php tests/login-limit.php
 php tests/credits.php
 php tests/style-version.php
+php tests/analytics.php
 python -X utf8 tests/check.py
 python -X utf8 tests/check.py --live
 ```
@@ -42,7 +44,8 @@ Lệnh cuối đọc trang công khai, chuyển hướng HTTPS, sitemap, liên k
 2. Chép trực tiếp các tệp PHP cần thử từ mu-plugins vào wp-content/mu-plugins. WordPress tự nạp chúng. Kiểm tra trong **Plugin → Plugin bắt buộc**. Không tải nguyên ZIP kho qua chức năng cài plugin.
 3. Tạo trang có đường dẫn nguon-tu-lieu để thử DCM Credits. Để thử phần trình bày, dùng giao diện DCM có đăng ký dcm-design, thêm nội dung theme/mobile-dock.css đúng một lần vào cuối dcm-design.css. Bản công khai ngày 15/12 đã có thay đổi này.
 4. Kiểm tra với tài khoản thử trên bản sao. Plugin giới hạn đăng nhập bỏ qua REST và XML-RPC. Mã dùng REMOTE_ADDR nên cần kiểm tra địa chỉ gốc nếu dùng proxy. Không thử liên tiếp trên tài khoản quản trị thật.
-5. Để hoàn tác, phục hồi CSS gốc và chuyển đúng tệp mu-plugin vừa thử ra ngoài thư mục web. Kiểm tra trang chủ, trang đăng nhập và giao diện mua hàng.
+5. Trước khi thử DCM Analytics ở nơi khác, thay mã đo lường trong plugin bằng mã của luồng thử riêng. Kiểm tra lựa chọn đồng ý và từ chối trong cửa sổ khách. Tránh cài thêm một thẻ khác cho cùng luồng.
+6. Để hoàn tác, phục hồi CSS gốc và chuyển đúng tệp mu-plugin vừa thử ra ngoài thư mục web. Kiểm tra trang chủ, trang đăng nhập và giao diện mua hàng.
 
 ## Sao lưu và kiểm tra khôi phục
 
