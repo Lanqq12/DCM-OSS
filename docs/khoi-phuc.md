@@ -33,3 +33,9 @@ Bản mã hóa DPAPI phụ thuộc hồ sơ Windows đã tạo nó. Git và bả
 Bản sao gốc vẫn giữ nguyên. Thư mục 20261216-1107-plus-21b52d1 chứa bản sao cơ sở dữ liệu lúc 11 giờ 07 và gói nội dung đã ghép sáu plugin từ commit 21b52d1. Mã DCM File Policy trên hosting được giữ nguyên. Tổng cộng có 14.881 tệp, trong đó có 7 plugin bắt buộc. Khi dùng bản này, bỏ qua bước chép lại plugin từ Git nếu chỉ cần phiên bản 21b52d1.
 
 Đã so SHA-256 của sáu tệp đã ghép với bản cục bộ. Sau đó đã giải mã kiểm tra lại cả hai gói bằng Restore-DCM.ps1 mà không xuất dữ liệu khách ra tệp. Đây là bản ghép để diễn tập. Các đơn hàng hoặc thiết lập thay đổi sau 11 giờ 07 không có trong cơ sở dữ liệu này.
+
+## Bản diễn tập sau khi cập nhật ba plugin
+
+Thư mục cục bộ `20261216-1107-plus-plugins` nằm trong DCM-Backups của tài khoản Windows đã tạo bản sao. Nó giữ dữ liệu lúc 11 giờ 07 và sáu plugin tùy chỉnh như bản bổ sung trên. Ba thư mục Rank Math, Site Kit và WP Mail SMTP được thay bằng mã đã tải lại từ hosting sau khi nâng cấp. Gói nội dung có 14.946 tệp. Toàn bộ 4.323 tệp thuộc ba plugin khớp SHA-256 của WordPress.org. Đã kiểm tra giải mã và SHA-256 của cả hai tệp bằng Restore-DCM.ps1.
+
+Bản ghép không chứa thay đổi cơ sở dữ liệu sau 11 giờ 07. DirectAdmin còn có bản sao dữ liệu riêng lúc 13 giờ 04, ngay trước khi nâng cấp. Chưa thử khởi động WordPress với MariaDB từ các bản này. Khi phục hồi thực tế, chọn đúng cặp dữ liệu và mã cùng thời điểm để tránh mất đơn mới.

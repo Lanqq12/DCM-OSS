@@ -40,7 +40,7 @@ Bản nháp từ các lần làm việc thực tế với Codex. Khi nộp phầ
 
 **Điểm thiếu.** Một URL có trong sitemap hoặc thẻ robots cho phép index vẫn có thể chưa xuất hiện trong kết quả Google.
 
-**Cách đối chiếu và sửa.** So khớp từng URL với post-sitemap.xml, kiểm tra tiêu đề, canonical, nội dung liên quan và nguồn ảnh. Ngày 16/12/2026, Search Console báo Google chưa biết cả 20 URL tại thời điểm kiểm tra. Đã gửi sitemap và yêu cầu lập chỉ mục riêng cho bài hướng dẫn mua hàng. Google tiếp nhận yêu cầu, kết quả cần được kiểm tra lại sau khi thu thập dữ liệu.
+**Cách đối chiếu và sửa.** So khớp từng URL với post-sitemap.xml, kiểm tra tiêu đề, canonical, nội dung liên quan và nguồn ảnh. Ngày 16/12/2026, Search Console báo Google chưa biết cả 20 URL tại thời điểm kiểm tra. Đã gửi sitemap và yêu cầu lập chỉ mục riêng cho bài hướng dẫn mua hàng. Google tiếp nhận yêu cầu. Lần kiểm tra lại chiều cùng ngày cho thấy 20 URL đã được phát hiện, cả 20 đang chờ lập chỉ mục.
 
 ## 6. Đọc lại bản sao lưu ngày 16/12/2026
 

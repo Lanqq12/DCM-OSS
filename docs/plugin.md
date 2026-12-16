@@ -13,9 +13,21 @@
 | [Contact Form 7](https://wordpress.org/plugins/contact-form-7/) | Tắt | 6.2.6 | 6.2.6 | 218 |
 | [Hello Dolly](https://wordpress.org/plugins/hello-dolly/) | Tắt | 1.7.2 | 1.7.2 | 1 |
 
+## Kết quả triển khai qua DirectAdmin ngày 16/12
+
+| Plugin | Trước khi cập nhật | Sau khi tải lại wp-admin | Trạng thái |
+|---|---|---|---|
+| Rank Math SEO | 1.0.283 | 1.0.285 | Đang bật |
+| Site Kit by Google | 1.193.0 | 1.194.0 | Đang bật |
+| WP Mail SMTP | 4.10.5 | 4.11.0 | Đang bật |
+
+Trước khi cập nhật, DirectAdmin tạo bản sao cơ sở dữ liệu và thiết lập lúc 13 giờ 04 (845,93 KB). Bản nén riêng của ba thư mục cũ có dung lượng 18,23 MB. Cả hai nằm trong thư mục backups ngoài public_html. Bản sao mới chưa được thử khôi phục. Site Kit có 43 tệp của phiên bản cũ không thuộc bản phát hành mới. Đã chuyển thư mục cũ ra ngoài web trước khi giải nén. Hai plugin còn lại không có tệp bị loại theo danh sách của WordPress.org.
+
+Sau cập nhật, wp-admin vẫn báo 5 plugin thường đang bật, 3 đang tắt và 7 plugin bắt buộc. Resend vẫn là dịch vụ gửi thư được cấu hình. Gỡ lỗi sự kiện ghi nhận 0 mục, tùy chọn ghi lỗi gửi thư đang bật. Chưa gửi email thử sau cập nhật. Site Kit hiển thị bước đăng nhập Google. Mã nguồn trang chủ có một khối xin phép thống kê, một mã GA4 duy nhất và không có thẻ tải trực tiếp thư viện Google trước khi khách lựa chọn.
+
 ## Kiểm tra trực tiếp trong quản trị
 
-Trang Cập nhật cho biết WordPress 7.2 và các bản dịch đã mới nhất lúc 12 giờ 16. Trang này chỉ có lựa chọn cài lại lõi. Danh sách plugin không cung cấp thao tác cập nhật vì DCM File Policy giới hạn việc cài và sửa mã trong WordPress. Cần triển khai các phiên bản mới qua hosting.
+Trang Cập nhật cho biết WordPress 7.2 và các bản dịch đã mới nhất lúc 12 giờ 16. Trang này chỉ có lựa chọn cài lại lõi. Danh sách plugin không cung cấp thao tác cập nhật vì DCM File Policy giới hạn việc cài và sửa mã trong WordPress. Đã dùng DirectAdmin để cập nhật và giữ nguyên DCM File Policy.
 
 | Plugin bắt buộc | Phiên bản trong wp-admin |
 |---|---|
@@ -29,13 +41,15 @@ Trang Cập nhật cho biết WordPress 7.2 và các bản dịch đã mới nh�
 
 UpdraftPlus hiển thị hai bản sao, lần gần nhất báo thành công lúc 11 giờ 07 phút 39 giây. Cả tệp và cơ sở dữ liệu đều chưa có lịch sao lưu tự động. Xem [phạm vi đã kiểm tra và bản sao bổ sung](khoi-phuc.md).
 
-Site Kit đã kích hoạt nhưng tài khoản quản trị hiện tại vẫn thấy nút Đăng nhập bằng Google. DCM Analytics là plugin riêng, tải thẻ GA4 sau khi khách đồng ý. Không chèn thêm một thẻ GA4 trùng lặp khi thiết lập Site Kit. Phiên Google Search Console trên Chrome chưa đăng nhập, nên số bài được Google lập chỉ mục vẫn dùng kết quả đã kiểm tra trước đó.
+Site Kit đã kích hoạt nhưng tài khoản quản trị hiện tại vẫn thấy nút Đăng nhập bằng Google. DCM Analytics là plugin riêng, tải thẻ GA4 sau khi khách đồng ý. Không chèn thêm một thẻ GA4 trùng lặp khi thiết lập Site Kit. Đã mở riêng Search Console bằng tài khoản có quyền trên thuộc tính HTTPS.
 
 ## Tính toàn vẹn
 
 Trong 11.582 tệp thuộc 8 plugin, 11.580 tệp có SHA-256 trùng với gói plugin tương ứng. Hai tệp còn lại là hello.php và akismet/readme.txt có MD5 trùng [danh mục tệp đi kèm WordPress 7.2](https://api.wordpress.org/core/checksums/1.0/?version=7.2&locale=en_US). Không phát hiện tệp thiếu hoặc thừa trong 8 phạm vi đã so. Phép đối chiếu này không bao gồm các thư mục khác, cơ sở dữ liệu hoặc mã tùy chỉnh.
 
-Đã tải riêng ba gói phát hành từ downloads.wordpress.org và xác minh cả 4.323 tệp với bảng SHA-256 do WordPress.org cung cấp. Rank Math có 1.139 tệp, Site Kit có 2.090 tệp và WP Mail SMTP có 1.094 tệp. Gói tải về chưa chứng minh website đã cài phiên bản đó.
+Đã tải riêng ba gói phát hành từ downloads.wordpress.org và xác minh cả 4.323 tệp với bảng SHA-256 do WordPress.org cung cấp. Rank Math có 1.139 tệp, Site Kit có 2.090 tệp và WP Mail SMTP có 1.094 tệp. Sau khi tải lại danh sách trong wp-admin, đã nén riêng ba thư mục vừa cài trên hosting và tải về để đối chiếu lần hai. Cả 4.323 tệp khớp SHA-256 theo đường dẫn. Không có tệp thiếu, thừa, trùng đường dẫn hay khác nội dung trong phạm vi ba thư mục.
+
+Bản đối chiếu sau cập nhật là `dcm-after-1612.zip` (19.602.146 byte). SHA-256 của ZIP là `bd17bf6946863380a4dd754fca3f85f8bf46302ffb07d439d7f68604a9a0426d`. Tệp này chỉ chứa ba plugin. Khi cần khôi phục phiên bản trước, dùng `dcm-before-1612.zip` tại thư mục backups của DirectAdmin cùng bản dữ liệu tương ứng.
 
 ## Cách kiểm tra lại
 
@@ -46,7 +60,7 @@ python tests/plugin-versions.py
 python tests/plugin-versions.py --content /path/to/content.zip
 ```
 
-Lệnh đầu so phiên bản đã ghi trong bản sao với phiên bản hiện hành. Lệnh thứ hai đọc từng tệp trong ZIP ở máy cục bộ, không chạy PHP, không gửi ZIP lên mạng. Chỉ tên plugin và phiên bản được dùng để hỏi WordPress.org. Tệp ZIP phải chứa thư mục plugins ở cấp đầu tiên. Khi thử với bản WordPress khác, thay phiên bản lõi trong kiểm tra hai tệp đi kèm.
+Lệnh đầu so các phiên bản đã ghi nhận trong wp-admin sau cập nhật với WordPress.org. Lệnh này không đăng nhập WordPress hoặc tự đọc phiên bản đang chạy. Lệnh thứ hai đọc từng tệp trong ZIP ở máy cục bộ, không chạy PHP, không gửi ZIP lên mạng. Chỉ tên plugin và phiên bản được dùng để hỏi WordPress.org. Tệp ZIP phải chứa thư mục plugins ở cấp đầu tiên. Khi thử với bản WordPress khác, thay phiên bản lõi trong kiểm tra hai tệp đi kèm.
 
 ## Kiểm tra khi triển khai
 

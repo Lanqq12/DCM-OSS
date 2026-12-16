@@ -9,12 +9,12 @@ from zipfile import ZipFile
 import json
 import re
 
-# Snapshot of regular plugins, not a list of MU plugins or passwords.
+# wp-admin on 2026-12-16 after deployment. Regular plugins only, not a list of MU plugins or passwords.
 PLUGINS = {
     "woocommerce": ("woocommerce.php", "11.3.2"),
-    "seo-by-rank-math": ("rank-math.php", "1.0.283"),
-    "google-site-kit": ("google-site-kit.php", "1.193.0"),
-    "wp-mail-smtp": ("wp_mail_smtp.php", "4.10.5"),
+    "seo-by-rank-math": ("rank-math.php", "1.0.285"),
+    "google-site-kit": ("google-site-kit.php", "1.194.0"),
+    "wp-mail-smtp": ("wp_mail_smtp.php", "4.11.0"),
     "updraftplus": ("updraftplus.php", "1.26.17"),
     "akismet": ("akismet.php", "5.7.2"),
     "contact-form-7": ("wp-contact-form-7.php", "6.2.6"),
@@ -75,7 +75,7 @@ if __name__ == "__main__":
             if len(paths) != len(files):
                 raise ValueError("Duplicate ZIP entries")
             core = fetch("https://api.wordpress.org/core/checksums/1.0/?version=7.2&locale=en_US")["checksums"]
-        print("Backup version / current release at WordPress.org")
+        print(("Backup version" if archive else "wp-admin snapshot 2026-12-16") + " / current release at WordPress.org")
         count = 0
         with ThreadPoolExecutor(3) as pool:
             for line, diff in pool.map(inspect_plugin, PLUGINS):
