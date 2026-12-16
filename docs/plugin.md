@@ -49,7 +49,7 @@ DCM Analytics 1.1.0 giữ hai tùy chọn useSnippet và enabled của phần th
 
 ## Thử gửi thư sau nâng cấp
 
-Đã gửi một thư thử bằng WP Mail SMTP qua Resend đến địa chỉ thử được phép. WordPress báo DKIM đạt và cảnh báo MX, SPF, DMARC. Truy vấn DNS công khai tìm thấy MX và SPF ở send.notify.danhherlitt.id.vn qua CNAME. Chưa thấy DMARC tại tên miền chính và tên miền phụ notify. Đã giữ nguyên DNS. Chưa kiểm chứng thư mới trong hộp thư đích. Thử nghiệm này không tạo đơn hàng.
+Đã gửi một thư thử bằng WP Mail SMTP qua Resend đến địa chỉ thử được phép. WordPress báo DKIM đạt và cảnh báo MX, SPF, DMARC. Truy vấn DNS công khai tìm thấy MX và SPF ở send.notify.danhherlitt.id.vn qua CNAME. Chưa thấy DMARC tại tên miền chính và tên miền phụ notify. Đã giữ nguyên DNS. Trong mục Emails của Resend, đúng thư HTML thử nghiệm tới địa chỉ khách đã chọn có trạng thái Delivered. Resend cũng báo tên miền notify.danhherlitt.id.vn đã xác minh. Chưa xác định thư nằm ở thư mục nào trong Gmail. Thử nghiệm này không tạo đơn hàng.
 
 ## Tính toàn vẹn
 

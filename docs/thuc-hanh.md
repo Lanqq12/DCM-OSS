@@ -74,3 +74,25 @@ Mỗi thành viên tạo một tệp riêng và ghi ba việc mình thực sự 
 ## Trình diễn phần AI cho giảng viên
 
 Mở [hướng dẫn Gemini](gemini.md). Hãy tự giải thích khi nào câu hỏi trong cửa sổ ẩn danh được gửi tới Google, vì sao khóa được giữ ở máy chủ và vì sao phải kiểm tra lại giá trước khi giới thiệu sản phẩm.
+
+## Câu hỏi lý thuyết cho từng phần
+
+1. **Trưởng nhóm. Vì sao sửa CSS rồi mà giao diện vẫn cũ?** Trình duyệt có thể tái sử dụng phản hồi theo URL. Plugin lấy thời điểm sửa tệp làm tham số phiên bản để URL thay đổi khi CSS đổi. Nếu tệp không đọc được, hàm giữ URL cũ.
+2. **Nội dung và tài khoản. Ẩn nút xem đơn có đủ để giữ riêng tư?** Máy chủ còn phải kiểm tra tài khoản có quyền xem đúng đơn. Với tra cứu của khách, thử bằng dữ liệu mô phỏng và xác nhận hệ thống không trả đơn khi nhập sai thông tin.
+3. **Đơn hàng. Vì sao quản trị viên nhận email có địa chỉ khách bên trong?** WooCommerce gửi hai loại thư riêng. Mục Đến xác định người nhận thư. Mục Trả lời trong thư của quản trị viên có thể là địa chỉ khách. Trên Resend cần tìm đúng người nhận và tiêu đề của từng thư.
+4. **Sản phẩm. Có thể dùng mọi ảnh nếu đã ghi nguồn?** Tác giả và đường dẫn giải thích xuất xứ. Điều khoản sử dụng mới cho biết có được đăng lại, sửa ảnh hoặc phân phối bản đã sửa hay không. Kiểm tra từng ảnh trong bảng nguồn sản phẩm.
+5. **Tin tức. Tại sao bài trả HTTP 200 nhưng chưa lên Google?** Máy chủ đã trả trang. Google còn phải thu thập, đánh giá và chọn URL để lập chỉ mục. Tra địa chỉ chuẩn trong Search Console rồi đối chiếu với sitemap.
+
+## Bài tập Git theo vai trò
+
+Mỗi thành viên tự làm một thay đổi có thể kiểm chứng trên nhánh riêng. Chỉ commit phần mình đã làm và có thể giải thích.
+
+| Người thực hành | Thay đổi trong bản sao | Cách tự kiểm tra |
+|---|---|---|
+| Trưởng nhóm | Thêm trường hợp đường dẫn CSS khác tên giao diện vào tests/style-version.php. | Chạy tệp thử PHP và kiểm tra URL trả về giữ nguyên. |
+| Thành viên 2 | Kiểm tra lại thao tác mở trang Tài khoản trong cửa sổ riêng tư rồi cập nhật hướng dẫn nếu khác giao diện. | Đối chiếu đường dẫn trên trang chủ, không chụp dữ liệu người mua. |
+| Thành viên 3 | Thử mã DCM5 với hai món trong giỏ tạm rồi ghi lại số tiền theo giá tại thời điểm thử. | So số tiền giảm với 5% giá trị đủ điều kiện, xóa món thử, không đặt đơn. |
+| Thành viên 4 | Xác minh một nguồn ảnh trong bảng sản phẩm, ghi tác giả và giấy phép nếu có bằng chứng. | Đối chiếu đúng phiên bản và liên kết điều kiện sử dụng. |
+| Thành viên 5 | Kiểm tra lại một URL bằng Search Console và ghi ngày cùng trạng thái thực tế. | Chạy tests/check.py và so URL với sitemap. |
+
+Trước khi nộp, dùng `git shortlog -sne --all` trên máy riêng để đối chiếu tác giả. Thông tin định danh trong lịch sử commit có thể hiển thị khi chia sẻ Git bundle. Không dùng chung danh tính Git hoặc sửa ngày để tạo lịch sử giả.

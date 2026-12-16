@@ -21,7 +21,7 @@
 | [dcm-credits.php](mu-plugins/dcm-credits.php) | Bổ sung danh sách giấy phép vào nội dung chính của trang nguon-tu-lieu. Không chèn lặp. |
 | [dcm-style-version.php](mu-plugins/dcm-style-version.php) | Đổi phiên bản URL của dcm-design.css theo thời gian sửa để trình duyệt nhận bản cập nhật. |
 | [dcm-analytics.php](mu-plugins/dcm-analytics.php) | Chỉ nạp Google Analytics 4 khi khách đồng ý ở trang công khai. Có thể thay đổi lựa chọn trong chính sách bảo mật. Bản 1.1.0 giữ Site Kit ở chế độ báo cáo và ngăn chèn thêm thẻ hoặc tự bật đo chuyển đổi. |
-| [dcm-reading-guide.php](mu-plugins/dcm-reading-guide.php) | Nhóm 20 bài thành bốn chủ đề, dùng liên kết chuẩn và loại bài nháp hoặc có mật khẩu. |
+| [dcm-reading-guide.php](mu-plugins/dcm-reading-guide.php) | Nhóm 20 bài thành bốn chủ đề. Bản 1.1.0 nhận diện liên kết ngắn trong bài và tra đường dẫn chuẩn từ WordPress. Xem tình trạng triển khai trong bảng đối chiếu. |
 | [dcm-gemini-demo.php](mu-plugins/dcm-gemini-demo.php) | Khách tự gõ câu hỏi ngay trong hộp chat. Tra cứu tại DCM hoặc chọn Gemini khi đủ 18 tuổi ở Việt Nam và đồng ý gửi câu hỏi. [Cách trình diễn](docs/gemini.md) |
 | [mobile-dock.css](theme/mobile-dock.css) | Gộp ưu đãi và nút liên hệ ở cạnh dưới trang chủ trên điện thoại. Chỉnh bố cục menu và banner trên màn hình hẹp. |
 | [dcm-orders.php](examples/dcm-orders.php) | Trích mã WooCommerce từ giao diện DCM 3.27.1 để học cách xử lý trạng thái, thanh toán thử và email. Phụ thuộc dcm_feature_url của giao diện. Không cài riêng hay nạp lần thứ hai. |
@@ -42,13 +42,14 @@ php tests/gemini-demo.php
 node tests/consent.cjs
 python -X utf8 tests/analytics-live.py
 python -X utf8 tests/reading-live.py
+python -X utf8 tests/review-git.py
 python -X utf8 tests/check.py
 python -X utf8 tests/check.py --live
 ```
 
 Bài thử reading-live.py cần Internet và chỉ đọc trang công khai. Bài thử kiểm tra đủ 20 liên kết, tiêu đề, URL chuẩn, chỉ thị lập chỉ mục, mã xin phép thống kê và cách ẩn mục lục khi lọc tin. Plugin Reading Guide dùng hàm dcm_magazine_entries của giao diện DCM, không hiện mục lục nếu thiếu hàm này.
 
-Bài thử Node.js dùng mô hình trình duyệt cục bộ, không gửi dữ liệu. Bài thử analytics-live.py đối chiếu HTML của 10 đường dẫn với mã xin phép trong kho. Khi giỏ trống, WooCommerce chuyển thanh toán về giỏ hàng. Xem [kết quả với giỏ có hàng](docs/doi-chieu.md#site-kit-và-quyền-riêng-tư).
+Chạy review-git.py trong bản sao Git có thư mục .git. Tệp ZIP mã nguồn không có lịch sử. Bài thử Node.js dùng mô hình trình duyệt cục bộ, không gửi dữ liệu. Bài thử analytics-live.py đối chiếu HTML của 10 đường dẫn với mã xin phép trong kho. Khi giỏ trống, WooCommerce chuyển thanh toán về giỏ hàng. Xem [kết quả với giỏ có hàng](docs/doi-chieu.md#site-kit-và-quyền-riêng-tư).
 
 Lệnh cuối đọc trang công khai, chuyển hướng HTTPS, sitemap, liên kết mạng xã hội, số sản phẩm và phần ghi nguồn. Bài thử đọc dữ liệu SEO trong CSV và đối chiếu 20 URL với sitemap. Lệnh không đăng nhập, không đặt đơn, không gửi biểu mẫu. Khi thay đổi số sản phẩm hoặc bài viết, cập nhật bộ dữ liệu trước khi chạy lại.
 

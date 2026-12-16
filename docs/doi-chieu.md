@@ -9,12 +9,12 @@
 | A3. Nội dung | 20 bài có mô tả, một H1, H2, URL chuẩn, ảnh có ALT và ghi công. 20 URL có trong sitemap bài viết. Search Console đã phát hiện 20/20 bài. Số bài được lập chỉ mục là 0/20 khi kiểm tra chiều 16/12. | Kiểm tra lại sau khi Google thu thập dữ liệu. Rà nội dung kỹ thuật trước khi nộp. |
 | A4. Tùy biến | Kho chứa sáu plugin DCM. Mục lục có 20 liên kết, chia bốn chủ đề. Trang nguồn đã hiện danh sách, phiên bản CSS đổi theo tệp. GA4 đã liên kết với Search Console và ghi nhận hai lượt xem thử. | [Site Kit](plugin.md) đã kết nối ba dịch vụ. Kiểm tra lại lựa chọn thống kê khi nâng cấp. |
 | B5. Tên miền | HTTP chuyển hướng 301 sang HTTPS. Trang đích tên miền chính trả 200. | Duy trì gia hạn chứng chỉ. |
-| B6. Git | Kho cục bộ có README, LICENSE, .gitignore và mã kiểm thử. | Chưa có link GitHub được xác nhận. Cần đóng góp thật của từng người qua nhiều tuần. |
+| B6. Git | Kho cục bộ có README, LICENSE, .gitignore và mã kiểm thử. | Kho hiện chỉ có một địa chỉ tác giả trong hai ngày 15 và 16/12. Chưa có GitHub hoặc lịch sử đóng góp của đủ 5 người qua nhiều tuần. |
 | B7. Giấy phép | Có bảng nguồn cho bài viết, sản phẩm và danh sách phần mềm. | 20 ảnh danh mục chưa rõ quyền dùng lại. Giao diện thiếu thông tin giấy phép chính thức. |
 | B8. Bảo mật | Đã thử logic giới hạn đăng nhập, thu hồi hai khóa cũ và [đọc lại 58 bảng cùng 14.879 tệp](khoi-phuc.md). Đã đối chiếu [11.582 tệp của 8 plugin](plugin.md) trước cập nhật. WordPress báo lõi 7.2 là bản mới nhất khi kiểm tra. Đã cập nhật Rank Math, Site Kit và WP Mail SMTP, kiểm tra lại cả ba phiên bản trong wp-admin. | Còn khởi chạy bản thử với MariaDB. Chưa kiểm chứng độ mạnh mật khẩu. |
 | B9. Tốc độ | PageSpeed điện thoại 98/100, máy tính 99/100. Có robots.txt và sitemap. | Kết quả là một lần đo, sẽ thay đổi theo điều kiện. |
 | C10. AI | Có 10 tình huống kèm cách kiểm tra và sửa. | Mỗi cá nhân ghi lại tối thiểu 3 lần mình thực sự sử dụng AI. |
-| C11. Vấn đáp | Có bài trình bày và hướng dẫn 5 vai trò. | Điền họ tên, lớp và MSSV thật, tự giải thích phần phụ trách. |
+| C11. Vấn đáp | Đã soạn 10 trang trình chiếu với bảng phân công 5 vai trò và ghi chú thuyết trình. | Điền họ tên, lớp và MSSV thật, tự giải thích phần phụ trách. |
 | C12. Thao tác | Có bài thực hành WordPress, WooCommerce và Git. | Mỗi thành viên luyện thao tác trong 10 phút và kiểm tra kết quả. |
 
 Đã thử [tư vấn Gemini trực tiếp](gemini.md) qua luồng khách chưa đăng nhập và kiểm tra khung chat trên máy tính, điện thoại. Giảng viên quyết định điểm cộng. Chưa xác nhận có pull request cho dự án bên ngoài.
@@ -77,3 +77,10 @@ Ngày 16/12/2026, [Site Kit trong WordPress](https://danhherlitt.id.vn/wp-admin/
 | Kiểm thử cục bộ | 77 phép thử PHP đạt. Bài thử Node.js kiểm tra từ chối, thu hồi, trình duyệt chặn lưu lựa chọn, chống nạp trùng và bỏ tham số trên URL. |
 
 Bài thử HTML không đo lượt xem trên máy chủ Google. Để trình bày, mở cửa sổ khách, đồng ý thống kê và xem báo cáo Thời gian thực trong Analytics. Người đang đăng nhập WordPress được loại khỏi thống kê.
+
+## Rà soát sau khi kết nối dịch vụ
+
+- **Email.** Resend ghi nhận Delivered cho đúng thư thử từ WP Mail SMTP và xác minh tên miền gửi. Chưa xác định vị trí thư trong Gmail. Không có đơn mới phát sinh trong lần thử này.
+- **Liên kết bài viết.** Đọc phần nội dung chính của 20 bài, tìm thấy 50 địa chỉ nội bộ khác nhau không kèm truy vấn. Trong đó 31 địa chỉ trả về 200 trực tiếp. 19 địa chỉ còn lại chuyển hướng 301 một lần đến đúng URL bài đã kiểm tra. Có 20 cặp bài nguồn và đích cần rút ngắn đường dẫn.
+- **Phiên bản cục bộ.** DCM Reading Guide 1.1.0 chuẩn hóa liên kết khi WordPress hiển thị bài, giữ nguyên bản ghi trong cơ sở dữ liệu. Thêm 5 phép thử, tổng cộng 82 tình huống PHP. Chưa triển khai bản 1.1.0 lên hosting. Sau khi triển khai, chạy `python -X utf8 tests/reading-live.py --direct` để kiểm tra 20 bài.
+- **Kiểm tra Git.** Chạy `python tests/review-git.py` trong bản sao Git có lịch sử. Công cụ kiểm tra đường dẫn và một số mẫu nhận dạng khóa, tệp cấu hình, bản xuất SQL và địa chỉ hộp thư trong các tệp đã commit. Không in giá trị khớp. Kết quả không thay thế việc đọc từng thay đổi trước khi chia sẻ kho. Công cụ không rà thông tin tác giả nằm trong siêu dữ liệu commit.

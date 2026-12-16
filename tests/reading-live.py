@@ -1,9 +1,10 @@
 """Đối chiếu mục lục công khai với 20 bài được giao. Chỉ gửi yêu cầu GET."""
 import csv
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 from urllib.request import urlopen
 
 BASE = "https://danhherlitt.id.vn/"
@@ -17,11 +18,17 @@ class Content(HTMLParser):
         self.inside = False
         self.guides = self.groups = self.h1 = 0
         self.links = []
+        self.main = False
+        self.article_links = []
         self.canonical = ""
         self.noindex = self.consent = False
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "main":
+            self.main = True
+        if self.main and tag == "a" and a.get("href"):
+            self.article_links.append(a["href"])
         if tag == "nav" and a.get("id") == "dcm-reading":
             self.guides += 1
             self.inside = True
@@ -39,6 +46,8 @@ class Content(HTMLParser):
             self.h1 += 1
 
     def handle_endtag(self, tag):
+        if tag == "main":
+            self.main = False
         if tag == "nav":
             self.inside = False
 
@@ -59,7 +68,7 @@ def verify(url):
     p = read(url)
     if p.noindex or p.h1 != 1 or p.canonical != url or not p.consent or p.guides != 0:
         raise ValueError(urlsplit(url).path)
-    return url
+    return url, {urljoin(url, a) for a in p.article_links}
 
 
 if __name__ == "__main__":
@@ -71,6 +80,13 @@ if __name__ == "__main__":
     with ThreadPoolExecutor(3) as pool:
         checked = list(pool.map(verify, news.links))
     print("OK 4 groups,", len(checked), "unique live articles with H1, canonical, consent and no noindex")
+    short = {BASE + urlsplit(u).path.rstrip("/").split("/")[-1] + "/" for u in expected} - expected
+    indirect = [(src, link) for src, links in checked for link in short & links]
+    print("Short internal links:", len(indirect), "distinct destinations:", len({b for a, b in indirect}))
+    if "--direct" in sys.argv:
+        if indirect or any(not (links & (expected - {url})) for url, links in checked):
+            raise ValueError("Check links between articles")
+        print("OK direct links between articles")
     for query in ["?dcm_page=2", "?dcm_topic=tu-van", "?dcm_q=RAM"]:
         if read(NEWS + query).guides:
             raise ValueError("Reading guide duplicated with " + query)

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: DCM Reading Guide
  * Description: Mục lục bài viết theo nhu cầu trên trang Tin tức của Đẳng Cấp Mobile.
- * Version: 1.0.0
+ * Version: 1.1.0
  * License: GPL-2.0-or-later
  */
 defined('ABSPATH') || exit;
@@ -15,6 +15,32 @@ function dcm16_reading_groups() {
         'Dùng máy bền và an toàn' => ['chuyen-du-lieu-dien-thoai-moi', 'bao-mat-dien-thoai', 'bao-ve-pin-dien-thoai', 'sac-nhanh-va-chai-pin', 've-sinh-dien-thoai'],
     ];
 }
+
+// Chỉ đổi href trùng đường dẫn ngắn của bài công khai. Dùng lại truy vấn của giao diện.
+function dcm16_article_links($html) {
+    if (is_admin() || !is_singular('post') || !in_the_loop() || !is_main_query()
+        || !function_exists('dcm_magazine_entries') || !class_exists('WP_HTML_Tag_Processor')
+        || !is_string($html) || stripos($html, 'href') === false) return $html;
+    $entries = dcm_magazine_entries();
+    if (!isset($entries[get_the_ID()])) return $html;
+    $links = [];
+    foreach ($entries as $entry) {
+        $post = $entry[0];
+        if ($post->post_status !== 'publish' || $post->post_password !== '') continue;
+        $short = home_url('/'.$post->post_name.'/');
+        if (strpos($html, $short) === false) continue;
+        $url = get_permalink($post);
+        if ($url && $url !== $short && strpos($url, home_url('/')) === 0) $links[$short] = $url;
+    }
+    if (!$links) return $html;
+    $tags = new WP_HTML_Tag_Processor($html);
+    while ($tags->next_tag('A')) {
+        $href = $tags->get_attribute('href');
+        if (is_string($href) && isset($links[$href])) $tags->set_attribute('href', $links[$href]);
+    }
+    return $tags->get_updated_html();
+}
+add_filter('the_content', 'dcm16_article_links', 98);
 
 // Dùng lại danh sách đã truy vấn của giao diện. Không đưa bài riêng tư vào mục lục.
 function dcm16_reading_guide($html) {
