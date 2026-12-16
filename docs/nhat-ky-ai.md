@@ -57,3 +57,9 @@ Bản nháp từ các lần làm việc thực tế với Codex. Khi nộp phầ
 **Điểm thiếu.** Đọc mã VCD Support Chat và thấy chat nhân viên chưa đủ để kết luận kết nối Gemini chưa từng tồn tại. Cấu hình AI vẫn còn trong WordPress, trong khi bản giao diện đang chạy không có đoạn gọi Google.
 
 **Cách đối chiếu và sửa.** Kiểm tra loại gói qua Google AI Studio, bổ sung plugin đọc cấu hình cũ ở máy chủ và sửa điều kiện nhận diện lớp chat tích hợp trong giao diện. Dùng câu hỏi mẫu về ngân sách 5 triệu đồng, so hai mức giá nhận được với WooCommerce. Kiểm tra HTML của khách không có tab thử và không hiển thị khóa.
+
+## 8. Tư vấn cho khách chưa đăng nhập
+
+Khách cần tự nhập câu hỏi ngay trong khung chat. Nhóm thay sáu lựa chọn có sẵn bằng ô nhập tự do, tách riêng hội thoại nhân viên và thêm lựa chọn gửi từng câu hỏi sản phẩm cho Gemini. Bộ lọc của DCM vẫn trả kết quả khi khách bỏ trống ô xác nhận.
+
+Bài thử so sánh hai điện thoại qua luồng khách nhận được giá chênh lệch 300.000 đồng, khớp WooCommerce. Kiểm tra riêng trường hợp thiếu xác nhận, có email trong câu hỏi, các đường dẫn sản phẩm và hiển thị trên màn hình hẹp. Xem [cách kiểm tra lại](gemini.md).

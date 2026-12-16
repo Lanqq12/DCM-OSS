@@ -73,4 +73,4 @@ Mỗi thành viên tạo một tệp riêng và ghi ba việc mình thực sự 
 
 ## Trình diễn phần AI cho giảng viên
 
-Mở [hướng dẫn Gemini](gemini.md). Hãy tự giải thích tại sao người dùng ở cửa sổ ẩn danh chỉ thấy chat nhân viên, vì sao khóa được giữ ở máy chủ và vì sao phải kiểm tra lại giá trước khi giới thiệu sản phẩm.
+Mở [hướng dẫn Gemini](gemini.md). Hãy tự giải thích khi nào câu hỏi trong cửa sổ ẩn danh được gửi tới Google, vì sao khóa được giữ ở máy chủ và vì sao phải kiểm tra lại giá trước khi giới thiệu sản phẩm.

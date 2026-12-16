@@ -21,7 +21,7 @@
 | [dcm-style-version.php](mu-plugins/dcm-style-version.php) | Đổi phiên bản URL của dcm-design.css theo thời gian sửa để trình duyệt nhận bản cập nhật. |
 | [dcm-analytics.php](mu-plugins/dcm-analytics.php) | Chỉ nạp Google Analytics 4 khi khách đồng ý ở trang công khai. Có thể thay đổi lựa chọn trong chính sách bảo mật. |
 | [dcm-reading-guide.php](mu-plugins/dcm-reading-guide.php) | Nhóm 20 bài thành bốn chủ đề, dùng liên kết chuẩn và loại bài nháp hoặc có mật khẩu. |
-| [dcm-gemini-demo.php](mu-plugins/dcm-gemini-demo.php) | Ở trang chủ, cửa hàng và sản phẩm, quản trị viên từ 18 tuổi có thể chọn câu hỏi để Gemini tư vấn. [Cách trình diễn](docs/gemini.md) |
+| [dcm-gemini-demo.php](mu-plugins/dcm-gemini-demo.php) | Khách tự gõ câu hỏi ngay trong hộp chat. Tra cứu tại DCM hoặc chọn Gemini khi đủ 18 tuổi ở Việt Nam và đồng ý gửi câu hỏi. [Cách trình diễn](docs/gemini.md) |
 | [mobile-dock.css](theme/mobile-dock.css) | Gộp ưu đãi và nút liên hệ ở cạnh dưới trang chủ trên điện thoại. Chỉnh bố cục menu và banner trên màn hình hẹp. |
 | [dcm-orders.php](examples/dcm-orders.php) | Trích mã WooCommerce từ giao diện DCM 3.27.1 để học cách xử lý trạng thái, thanh toán thử và email. Phụ thuộc dcm_feature_url của giao diện. Không cài riêng hay nạp lần thứ hai. |
 

@@ -22,7 +22,7 @@ function dcm15_credits($html) {
         ['Hello Dolly', 'https://wordpress.org/plugins/hello-dolly/', 'chưa kích hoạt, tệp cài đặt chưa ghi rõ giấy phép'],
         ['DCM Credits, DCM Login Limit, DCM Style Version, DCM Analytics, DCM Reading Guide và DCM Gemini', 'https://www.gnu.org/licenses/old-licenses/gpl-2.0.html', 'GPL phiên bản 2 trở lên'],
         ['VCD Support Chat tích hợp trong giao diện', 'https://www.gnu.org/licenses/old-licenses/gpl-2.0.html', 'GPL phiên bản 2 trở lên'],
-        ['Gemini API của Google', 'https://ai.google.dev/gemini-api/terms', 'dịch vụ bên ngoài, chỉ dùng cho bản demo quản trị 18+'],
+        ['Gemini API của Google', 'https://ai.google.dev/gemini-api/terms', 'tư vấn tùy chọn dành cho khách từ 18 tuổi tại Việt Nam. Google có thể dùng câu hỏi và dữ liệu sản phẩm công khai để cải thiện dịch vụ'],
     ];
     $html .= '<section id="dcm-license-list" aria-labelledby="dcm-licenses"><h2 id="dcm-licenses">Phần mềm và giấy phép</h2>';
     $html .= '<p>Nhóm sử dụng giao diện Đẳng Cấp Mobile và viết thêm các plugin cho đồ án trên nền WordPress. Danh sách dưới đây được đối chiếu ngày 16/12/2026. Giao diện Đẳng Cấp Mobile 3.27.1 và DCM File Policy chưa có dòng khai báo giấy phép trong tệp chính.</p><ul>';

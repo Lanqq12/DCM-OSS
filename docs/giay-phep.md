@@ -32,4 +32,4 @@ Dịch vụ Google Analytics tuân theo [điều khoản tại Việt Nam](https
 
 - Đang bật trong danh sách plugin thông thường gồm WooCommerce, Rank Math, Site Kit, UpdraftPlus và WP Mail SMTP. Akismet, Contact Form 7 và Hello Dolly đang tắt.
 - Giao diện đang dùng là Đẳng Cấp Mobile 3.27.1. Không đưa giao diện đầy đủ vào kho khi chưa xác minh giấy phép.
-- Kho có sáu plugin tùy chỉnh. Hosting còn có DCM File Policy. VCD Support Chat nằm trong giao diện. DCM Gemini gắn thêm một tab riêng vào hộp chat cho quản trị viên.
+- Kho có sáu plugin tùy chỉnh. Hosting còn có DCM File Policy. VCD Support Chat nằm trong giao diện. DCM Gemini tích hợp trong khung chat, cho phép khách đủ 18 tuổi ở Việt Nam chủ động chọn gửi từng câu hỏi tới Google.

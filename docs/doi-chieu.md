@@ -17,7 +17,7 @@
 | C11. Vấn đáp | Có bài trình bày và hướng dẫn 5 vai trò. | Điền họ tên, lớp và MSSV thật, tự giải thích phần phụ trách. |
 | C12. Thao tác | Có bài thực hành WordPress, WooCommerce và Git. | Mỗi thành viên luyện thao tác trong 10 phút và kiểm tra kết quả. |
 
-Đã thử [tư vấn Gemini trực tiếp](gemini.md) trong khung VCD Chat của quản trị viên. Giảng viên quyết định điểm cộng. Chưa xác nhận có pull request cho dự án bên ngoài.
+Đã thử [tư vấn Gemini trực tiếp](gemini.md) qua luồng khách chưa đăng nhập và kiểm tra khung chat trên máy tính, điện thoại. Giảng viên quyết định điểm cộng. Chưa xác nhận có pull request cho dự án bên ngoài.
 
 ## Kết quả đo trang chủ
 
@@ -40,7 +40,7 @@ Tạo giỏ khách tạm thời, thêm một sản phẩm giá 549.000 đồng. 
 
 ## Thử mã tùy chỉnh
 
-Các hàm PHP được chạy riêng bằng PHP WebAssembly với hàm WordPress giả lập. Bảy tình huống đăng nhập, bảy tình huống ghi nguồn, sáu tình huống phiên bản CSS, mười tình huống thống kê và mười tình huống mục lục đều đạt. Thêm 15 tình huống Gemini, tổng cộng 55 tình huống. Mỗi tệp thử cũng hỗ trợ PHP CLI. Kết quả này chỉ kiểm tra logic cô lập.
+Các hàm PHP được chạy riêng bằng PHP WebAssembly với hàm WordPress giả lập. Bảy tình huống đăng nhập, bảy tình huống ghi nguồn, sáu tình huống phiên bản CSS, mười tình huống thống kê và mười tình huống mục lục đều đạt. Thêm 31 tình huống Gemini, tổng cộng 71 tình huống. Mỗi tệp thử cũng hỗ trợ PHP CLI. Kết quả này chỉ kiểm tra logic cô lập.
 
 ## Kiểm tra Google ngày 16/12/2026
 
