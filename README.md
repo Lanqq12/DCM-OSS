@@ -4,6 +4,8 @@
 
 ## Xem nhanh
 
+- [Mục lục trực tiếp trên DCM Magazine](https://danhherlitt.id.vn/tin-tuc-cong-nghe/#dcm-reading)
+- [Kết quả thử phục hồi dữ liệu](docs/khoi-phuc.md)
 - [Bảng 12 tiêu chí và các phần cần xác minh](docs/doi-chieu.md)
 - [Phân công, câu hỏi và cách thực hành trong wp-admin](docs/thuc-hanh.md)
 - [Nhật ký dùng AI của nhóm](docs/nhat-ky-ai.md)
@@ -18,6 +20,7 @@
 | [dcm-credits.php](mu-plugins/dcm-credits.php) | Bổ sung danh sách giấy phép vào nội dung chính của trang nguon-tu-lieu. Không chèn lặp. |
 | [dcm-style-version.php](mu-plugins/dcm-style-version.php) | Đổi phiên bản URL của dcm-design.css theo thời gian sửa để trình duyệt nhận bản cập nhật. |
 | [dcm-analytics.php](mu-plugins/dcm-analytics.php) | Chỉ nạp Google Analytics 4 khi khách đồng ý ở trang công khai. Có thể thay đổi lựa chọn trong chính sách bảo mật. |
+| [dcm-reading-guide.php](mu-plugins/dcm-reading-guide.php) | Nhóm 20 bài thành bốn chủ đề, dùng liên kết chuẩn và loại bài nháp hoặc có mật khẩu. |
 | [mobile-dock.css](theme/mobile-dock.css) | Gộp ưu đãi và nút liên hệ ở cạnh dưới trang chủ trên điện thoại. Chỉnh bố cục menu và banner trên màn hình hẹp. |
 | [dcm-orders.php](examples/dcm-orders.php) | Trích mã WooCommerce từ giao diện DCM 3.27.1 để học cách xử lý trạng thái, thanh toán thử và email. Phụ thuộc dcm_feature_url của giao diện. Không cài riêng hay nạp lần thứ hai. |
 
@@ -32,9 +35,13 @@ php tests/login-limit.php
 php tests/credits.php
 php tests/style-version.php
 php tests/analytics.php
+php tests/reading-guide.php
+python -X utf8 tests/reading-live.py
 python -X utf8 tests/check.py
 python -X utf8 tests/check.py --live
 ```
+
+Bài thử reading-live.py cần Internet và chỉ đọc trang công khai. Bài thử kiểm tra đủ 20 liên kết, tiêu đề, URL chuẩn, chỉ thị lập chỉ mục, mã xin phép thống kê và cách ẩn mục lục khi lọc tin. Plugin Reading Guide dùng hàm dcm_magazine_entries của giao diện DCM, không hiện mục lục nếu thiếu hàm này.
 
 Lệnh cuối đọc trang công khai, chuyển hướng HTTPS, sitemap, liên kết mạng xã hội, số sản phẩm và phần ghi nguồn. Bài thử đọc dữ liệu SEO trong CSV và đối chiếu 20 URL với sitemap. Lệnh không đăng nhập, không đặt đơn, không gửi biểu mẫu. Khi thay đổi số sản phẩm hoặc bài viết, cập nhật bộ dữ liệu trước khi chạy lại.
 

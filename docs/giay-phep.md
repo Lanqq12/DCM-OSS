@@ -12,9 +12,10 @@ Cập nhật ngày 16/12/2026. Sự hiện diện của tệp trên hosting khô
 | WP Mail SMTP | GPL 3 trở lên | [WP Mail SMTP](https://wordpress.org/plugins/wp-mail-smtp/) |
 | Contact Form 7 | GPL 2 trở lên | [Contact Form 7](https://wordpress.org/plugins/contact-form-7/) |
 | Akismet | GPL 2 trở lên | [Akismet](https://wordpress.org/plugins/akismet/) |
-| DCM Credits, DCM Login Limit, DCM Style Version, DCM Analytics | GPL 2 trở lên | Đầu tệp plugin và [LICENSE](../LICENSE) |
+| DCM Credits, DCM Login Limit, DCM Style Version, DCM Analytics, DCM Reading Guide | GPL 2 trở lên | Đầu tệp plugin và [LICENSE](../LICENSE) |
 | Giao diện Đẳng Cấp Mobile 3.27.1 và mã tích hợp đơn hàng | Giao diện tùy biến, chưa thấy khai báo License trong style.css | Bản phát triển cục bộ. Chỉ trích mã xử lý đơn để học tập. |
-| DCM File Policy và VCD Support Chat | Cần đối chiếu giấy phép riêng trước khi phân phối | Chưa đóng gói hai thành phần này trong kho |
+| DCM File Policy | Chưa thấy khai báo giấy phép trong tệp chính | Plugin bắt buộc, không phân phối trong kho |
+| Hello Dolly | Chưa thấy khai báo trong tệp cài đặt | [Trang plugin](https://wordpress.org/plugins/hello-dolly/) |
 
 Dịch vụ Google Analytics tuân theo [điều khoản tại Việt Nam](https://marketingplatform.google.com/about/analytics/terms/vn/). Mã tích hợp trong kho có giấy phép riêng như bảng trên.
 
@@ -24,3 +25,9 @@ Dịch vụ Google Analytics tuân theo [điều khoản tại Việt Nam](https
 - [Bảng sản phẩm](../nguon-anh-san-pham.csv) có 24 dòng. Ba ảnh thuộc [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) và một ảnh thuộc [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Giữ tác giả, liên kết, giấy phép và ghi rõ thay đổi. Trang [Nguồn tư liệu](https://danhherlitt.id.vn/nguon-tu-lieu/) ghi nhận việc đặt ảnh lên nền trắng, đổi sang WebP và cắt ảnh Galaxy Buds FE. Kiểm tra điều kiện chia sẻ tương tự với ảnh đã chỉnh sửa.
 - 20 ảnh còn lại được đánh dấu chưa xác minh quyền đăng lại. Trước khi phân phối, cần xin phép hoặc thay bằng ảnh được phép sử dụng. Kho chỉ chứa liên kết nguồn và thông tin đối chiếu.
 - Giấy phép của plugin không tự động áp dụng cho ảnh, nhãn hiệu hoặc dịch vụ bên ngoài.
+
+## Đối chiếu trong WordPress ngày 16/12/2026
+
+- Đang bật trong danh sách plugin thông thường gồm WooCommerce, Rank Math, Site Kit, UpdraftPlus và WP Mail SMTP. Akismet, Contact Form 7 và Hello Dolly đang tắt.
+- Giao diện đang dùng là Đẳng Cấp Mobile 3.27.1. Không đưa giao diện đầy đủ vào kho khi chưa xác minh giấy phép.
+- Sau khi thêm mục lục, nhóm có năm plugin trong kho. Trên hosting còn có DCM File Policy. Nút chat trên giao diện chưa đủ để chứng minh dùng AI hoặc một plugin cụ thể.

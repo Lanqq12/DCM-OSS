@@ -41,3 +41,11 @@ Bản nháp từ các lần làm việc thực tế với Codex. Khi nộp phầ
 **Điểm thiếu.** Một URL có trong sitemap hoặc thẻ robots cho phép index vẫn có thể chưa xuất hiện trong kết quả Google.
 
 **Cách đối chiếu và sửa.** So khớp từng URL với post-sitemap.xml, kiểm tra tiêu đề, canonical, nội dung liên quan và nguồn ảnh. Ngày 16/12/2026, Search Console báo Google chưa biết cả 20 URL tại thời điểm kiểm tra. Đã gửi sitemap và yêu cầu lập chỉ mục riêng cho bài hướng dẫn mua hàng. Google tiếp nhận yêu cầu, kết quả cần được kiểm tra lại sau khi thu thập dữ liệu.
+
+## 6. Đọc lại bản sao lưu ngày 16/12/2026
+
+**Câu hỏi.** Thông báo sao lưu thành công có đủ để kết luận rằng có thể phục hồi ảnh không?
+
+**Điểm thiếu.** UpdraftPlus báo hoàn tất nhưng gói uploads chỉ có 6,23 KB. DirectAdmin đo thư mục gốc 34,76 MB. Trình xem gói nén hiện thư mục tháng 12 nhưng không thấy tệp ảnh bên trong.
+
+**Cách đối chiếu và sửa.** Tạo ZIP riêng từ năm thư mục nội dung rồi giải nén thử ở máy cục bộ. So 98 đường dẫn tệp đính kèm trong cơ sở dữ liệu với 98 tệp có trong ZIP. Kiểm tra các dòng dữ liệu trong SQLite vì Windows chặn thư viện máy chủ MariaDB. Giữ riêng kết quả kiểm tra dữ liệu và yêu cầu chạy lại toàn bộ website.

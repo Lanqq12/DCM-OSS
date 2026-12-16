@@ -2,7 +2,7 @@
 /**
  * Plugin Name: DCM Credits
  * Description: Bổ sung giấy phép phần mềm trên trang Nguồn tư liệu.
- * Version: 1.0.0
+ * Version: 1.1.0
  * License: GPL-2.0-or-later
  */
 defined('ABSPATH') || exit;
@@ -17,10 +17,13 @@ function dcm15_credits($html) {
         ['UpdraftPlus', 'https://wordpress.org/plugins/updraftplus/', 'GPL phiên bản 3 trở lên'],
         ['WP Mail SMTP', 'https://wordpress.org/plugins/wp-mail-smtp/', 'GPL phiên bản 3 trở lên'],
         ['Site Kit by Google', 'https://wordpress.org/plugins/google-site-kit/', 'Apache 2.0'],
-        ['DCM Credits và DCM Login Limit', 'https://www.gnu.org/licenses/old-licenses/gpl-2.0.html', 'GPL phiên bản 2 trở lên'],
+        ['Contact Form 7', 'https://wordpress.org/plugins/contact-form-7/', 'GPL phiên bản 2 trở lên, chưa kích hoạt'],
+        ['Akismet', 'https://wordpress.org/plugins/akismet/', 'GPL phiên bản 2 trở lên, chưa kích hoạt'],
+        ['Hello Dolly', 'https://wordpress.org/plugins/hello-dolly/', 'chưa kích hoạt, tệp cài đặt chưa ghi rõ giấy phép'],
+        ['DCM Credits, DCM Login Limit, DCM Style Version, DCM Analytics và DCM Reading Guide', 'https://www.gnu.org/licenses/old-licenses/gpl-2.0.html', 'GPL phiên bản 2 trở lên'],
     ];
     $html .= '<section id="dcm-license-list" aria-labelledby="dcm-licenses"><h2 id="dcm-licenses">Phần mềm và giấy phép</h2>';
-    $html .= '<p>Nhóm sử dụng giao diện Đẳng Cấp Mobile và viết thêm các plugin cho đồ án trên nền WordPress. Danh sách dưới đây ghi giấy phép của từng thành phần.</p><ul>';
+    $html .= '<p>Nhóm sử dụng giao diện Đẳng Cấp Mobile và viết thêm các plugin cho đồ án trên nền WordPress. Danh sách dưới đây được đối chiếu ngày 16/12/2026. Giao diện Đẳng Cấp Mobile 3.27.1 và DCM File Policy chưa có dòng khai báo giấy phép trong tệp chính.</p><ul>';
     foreach ($items as [$name, $url, $license]) {
         $html .= sprintf('<li><a href="%s">%s</a> (%s)</li>', esc_url($url), esc_html($name), esc_html($license));
     }

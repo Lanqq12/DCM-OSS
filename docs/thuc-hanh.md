@@ -48,3 +48,25 @@ git log -1 --oneline
 ```
 
 Chỉ commit sau khi đã đối chiếu và có thay đổi thật. Mỗi thành viên dùng danh tính Git của mình. Không tải bản sao hosting, dữ liệu khách, tệp cấu hình hoặc khóa API lên GitHub. Khi máy chủ chặn sửa mã trong wp-admin, thực hành sửa plugin trên máy cục bộ và dùng quy trình triển khai được cấp phép.
+
+## Bài thực hành với mục lục mới
+
+Thành viên phụ trách Tin tức có thể mở `mu-plugins/dcm-reading-guide.php`, tìm `dcm16_reading_groups()` và đổi thứ tự hai tên đường dẫn trong cùng chủ đề trên một nhánh Git riêng. Khi trình bày, chỉ ra cách mảng tên đường dẫn quyết định thứ tự hiển thị, còn WordPress cung cấp tiêu đề và URL qua `get_the_title()` và `get_permalink()`.
+
+1. Trong hai phút đầu, mở trang Tin tức, chọn chủ đề cần đổi và ghi lại thứ tự.
+2. Trong năm phút tiếp theo, chỉnh mảng trong bản cục bộ. Chạy `php tests/reading-guide.php`. Kiểm tra đủ 20 mục và không xuất hiện bài nháp.
+3. Trong ba phút cuối, xem `git diff`, xác nhận chỉ thay đổi thứ tự, rồi commit vào nhánh cá nhân nếu đó là thay đổi được giao. Lệnh `python tests/reading-live.py` kiểm tra bản công khai, không đo bản cục bộ chưa triển khai.
+
+**Vì sao lọc theo chủ đề thì không thấy mục lục?** Hàm trả ngay nội dung gốc khi người đọc tìm kiếm, lọc chủ đề hoặc sang trang sau. Nhờ đó 20 liên kết không lấn át kết quả người đọc đang tìm.
+
+**Vì sao phải dùng esc_html và esc_url?** Tiêu đề là văn bản và liên kết nằm trong thuộc tính HTML. Hai hàm xử lý đúng ngữ cảnh hiển thị của từng giá trị.
+
+## Nhật ký cá nhân
+
+Mỗi thành viên tạo một tệp riêng và ghi ba việc mình thực sự đã làm. Ghi rõ ngày, câu hỏi, điều câu trả lời còn thiếu, cách kiểm tra và thay đổi cuối cùng. Có thể dùng một dòng cho mỗi lần.
+
+| Ngày | Câu hỏi đã đặt | Điều cần kiểm tra | Cách kiểm tra và kết quả | Thay đổi do mình thực hiện |
+|---|---|---|---|---|
+| | | | | |
+| | | | | |
+| | | | | |

@@ -7,13 +7,13 @@
 | A1. Giao diện | Không tràn ngang ở 16 chiều rộng. Đã thử đóng ưu đãi và mở, đóng khung chat. | Thử thêm bằng điện thoại thật khi thuyết trình. |
 | A2. Chức năng | 24 sản phẩm, giỏ hàng, COD, phiếu mô phỏng, DCM5, tìm kiếm tin, bài liên quan, biểu mẫu liên hệ và liên kết Zalo, Facebook. | Lần này dừng trước khi đặt đơn và gửi biểu mẫu. |
 | A3. Nội dung | 20 bài có mô tả, một H1, H2, URL chuẩn, ảnh có ALT và ghi công. 20 URL có trong sitemap bài viết. Search Console báo 0/20 bài được lập chỉ mục khi kiểm tra ngày 16/12. | Kiểm tra lại sau khi Google thu thập dữ liệu. Rà nội dung kỹ thuật trước khi nộp. |
-| A4. Tùy biến | Kho chứa bốn plugin DCM. Trang nguồn đã hiện danh sách, phiên bản CSS đổi theo tệp. GA4 đã liên kết với Search Console và ghi nhận hai lượt xem thử. | Theo dõi số liệu sau khi Google xử lý. |
+| A4. Tùy biến | Kho chứa năm plugin DCM. Mục lục có 20 liên kết, chia bốn chủ đề. Trang nguồn đã hiện danh sách, phiên bản CSS đổi theo tệp. GA4 đã liên kết với Search Console và ghi nhận hai lượt xem thử. | Theo dõi số liệu sau khi Google xử lý. |
 | B5. Tên miền | HTTP chuyển hướng 301 sang HTTPS. Trang đích tên miền chính trả 200. | Duy trì gia hạn chứng chỉ. |
 | B6. Git | Kho cục bộ có README, LICENSE, .gitignore và mã kiểm thử. | Chưa có link GitHub được xác nhận. Cần đóng góp thật của từng người qua nhiều tuần. |
 | B7. Giấy phép | Có bảng nguồn cho bài viết, sản phẩm và danh sách phần mềm. | 20 ảnh danh mục chưa rõ quyền dùng lại. Giao diện thiếu thông tin giấy phép chính thức. |
-| B8. Bảo mật | Có giới hạn 5 lần sai trong 15 phút, HTTPS và bản sao tệp. Thử logic đăng nhập bằng mô phỏng. | Kiểm tra bản sao CSDL, khôi phục toàn site trên bản thử riêng, đối chiếu phiên bản cập nhật. |
+| B8. Bảo mật | Đã thử logic giới hạn đăng nhập, thu hồi hai khóa cũ và [đọc lại 58 bảng cùng 14.879 tệp](khoi-phuc.md). WordPress báo lõi 7.2 là bản mới nhất khi kiểm tra. | Cần khởi chạy bản thử với MariaDB và đối chiếu cập nhật của từng plugin. Chưa kiểm chứng độ mạnh mật khẩu. |
 | B9. Tốc độ | PageSpeed điện thoại 98/100, máy tính 99/100. Có robots.txt và sitemap. | Kết quả là một lần đo, sẽ thay đổi theo điều kiện. |
-| C10. AI | Có 5 tình huống kèm cách kiểm tra và sửa. | Mỗi cá nhân ghi lại tối thiểu 3 lần mình thực sự sử dụng AI. |
+| C10. AI | Có 6 tình huống kèm cách kiểm tra và sửa. | Mỗi cá nhân ghi lại tối thiểu 3 lần mình thực sự sử dụng AI. |
 | C11. Vấn đáp | Có bài trình bày và hướng dẫn 5 vai trò. | Điền họ tên, lớp và MSSV thật, tự giải thích phần phụ trách. |
 | C12. Thao tác | Có bài thực hành WordPress, WooCommerce và Git. | Mỗi thành viên luyện thao tác trong 10 phút và kiểm tra kết quả. |
 
@@ -40,7 +40,7 @@ Tạo giỏ khách tạm thời, thêm một sản phẩm giá 549.000 đồng. 
 
 ## Thử mã tùy chỉnh
 
-Các hàm PHP được chạy riêng bằng PHP WebAssembly với hàm WordPress giả lập. Bảy tình huống đăng nhập, bảy tình huống ghi nguồn, sáu tình huống phiên bản CSS và mười tình huống thống kê đều đạt. Mỗi tệp thử cũng hỗ trợ PHP CLI. Kết quả này chỉ kiểm tra logic cô lập.
+Các hàm PHP được chạy riêng bằng PHP WebAssembly với hàm WordPress giả lập. Bảy tình huống đăng nhập, bảy tình huống ghi nguồn, sáu tình huống phiên bản CSS, mười tình huống thống kê và mười tình huống mục lục đều đạt. Tổng cộng 40 tình huống. Mỗi tệp thử cũng hỗ trợ PHP CLI. Kết quả này chỉ kiểm tra logic cô lập.
 
 ## Kiểm tra Google ngày 16/12/2026
 
@@ -49,3 +49,9 @@ Các hàm PHP được chạy riêng bằng PHP WebAssembly với hàm WordPress
 Google đã tiếp nhận [sitemap tổng](https://danhherlitt.id.vn/sitemap_index.xml) và sitemap bài viết. Báo cáo ghi nhận 68 URL trong sơ đồ tổng và 22 URL trong sơ đồ bài viết, các nhóm này có thể trùng nhau. Google đã nhận yêu cầu lập chỉ mục riêng cho bài hướng dẫn mua và theo dõi đơn. Khi kiểm tra lại, dùng công cụ Kiểm tra URL trong Search Console và ghi ngày của kết quả mới.
 
 GA4 đã liên kết với Search Console. Trong báo cáo thời gian thực, một trình duyệt khách đồng ý thống kê đã tạo hai lượt xem, gồm trang chủ và bài về RAM. Người dùng có thể thay đổi lựa chọn trên [trang bảo mật](https://danhherlitt.id.vn/chinh-sach-bao-mat/). Lần thử này không đo giao dịch mua.
+
+## Mục lục và lần gửi Google bổ sung
+
+Trang [Tin tức](https://danhherlitt.id.vn/tin-tuc-cong-nghe/#dcm-reading) có 20 liên kết khác nhau. Thử ở 320, 390, 760, 768, 1024 và 1440 px không phát hiện tràn ngang. Mục lục chuyển từ một cột sang hai cột trên 760 px. Đã mở bài về RAM từ mục lục và kiểm tra phần liên quan. Công cụ kiểm tra công khai xác nhận 20 URL trả HTTP 200, có một H1, URL chuẩn trùng khớp và không có chỉ thị noindex.
+
+Ngày 16/12/2026, Search Console xác nhận đưa trang Tin tức vào hàng đợi ưu tiên thu thập dữ liệu. Việc này giúp Google tiếp cận các liên kết. Chỉ cập nhật kết quả lập chỉ mục từng bài sau khi kiểm tra lại chính URL đó.
