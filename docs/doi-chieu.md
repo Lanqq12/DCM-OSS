@@ -6,14 +6,14 @@
 |---|---|---|
 | A1. Giao diện | Không tràn ngang ở 16 chiều rộng. Đã thử đóng ưu đãi và mở, đóng khung chat. | Thử thêm bằng điện thoại thật khi thuyết trình. |
 | A2. Chức năng | 24 sản phẩm, giỏ hàng, COD, phiếu mô phỏng, DCM5, tìm kiếm tin, bài liên quan, biểu mẫu liên hệ và liên kết Zalo, Facebook. | Lần này dừng trước khi đặt đơn và gửi biểu mẫu. |
-| A3. Nội dung | 20 bài có mô tả, một H1, H2, URL chuẩn, ảnh có ALT và ghi công. 20 URL có trong sitemap bài viết. Search Console đã phát hiện 20/20 bài. Số bài được lập chỉ mục là 0/20 khi kiểm tra chiều 16/12. | Kiểm tra lại sau khi Google thu thập dữ liệu. Rà nội dung kỹ thuật trước khi nộp. |
+| A3. Nội dung | 20 bài có H1, H2, mô tả, URL chuẩn, ảnh có ALT, ghi nguồn và nằm trong sitemap. [Nguồn của từng bài](../nguon-noi-dung-20-bai.csv). | [Google đã lập chỉ mục 4/20 bài](../google-20-bai-16-12.csv). Còn 16 bài, trong đó 6 bài có xác nhận xếp hàng mới. |
 | A4. Tùy biến | Kho chứa sáu plugin DCM. Mục lục có 20 liên kết, chia bốn chủ đề. Trang nguồn đã hiện danh sách, phiên bản CSS đổi theo tệp. GA4 đã liên kết với Search Console và ghi nhận hai lượt xem thử. | [Site Kit](plugin.md) đã kết nối ba dịch vụ. Kiểm tra lại lựa chọn thống kê khi nâng cấp. |
 | B5. Tên miền | HTTP chuyển hướng 301 sang HTTPS. Trang đích tên miền chính trả 200. | Duy trì gia hạn chứng chỉ. |
 | B6. Git | Kho cục bộ có README, LICENSE, .gitignore và mã kiểm thử. | Kho hiện chỉ có một địa chỉ tác giả trong hai ngày 15 và 16/12. Chưa có GitHub hoặc lịch sử đóng góp của đủ 5 người qua nhiều tuần. |
 | B7. Giấy phép | Có bảng nguồn cho bài viết, sản phẩm và danh sách phần mềm. | 20 ảnh danh mục chưa rõ quyền dùng lại. Giao diện thiếu thông tin giấy phép chính thức. |
-| B8. Bảo mật | Đã thử logic giới hạn đăng nhập, thu hồi hai khóa cũ và [đọc lại 58 bảng cùng 14.879 tệp](khoi-phuc.md). Đã đối chiếu [11.582 tệp của 8 plugin](plugin.md) trước cập nhật. WordPress báo lõi 7.2 là bản mới nhất khi kiểm tra. Đã cập nhật Rank Math, Site Kit và WP Mail SMTP, kiểm tra lại cả ba phiên bản trong wp-admin. | Còn khởi chạy bản thử với MariaDB. Chưa kiểm chứng độ mạnh mật khẩu. |
+| B8. Bảo mật và sao lưu | Đã thử giới hạn đăng nhập, thu hồi khóa cũ, cập nhật ba plugin và [khôi phục dữ liệu vào MySQL cách ly](khoi-phuc.md). Cả 58 bảng đều đạt CHECK TABLE. | Chưa khởi động toàn bộ WordPress từ bản sao. Không thể đánh giá độ mạnh mật khẩu bằng các lần kiểm tra này. |
 | B9. Tốc độ | PageSpeed điện thoại 98/100, máy tính 99/100. Có robots.txt và sitemap. | Kết quả là một lần đo, sẽ thay đổi theo điều kiện. |
-| C10. AI | Có 10 tình huống kèm cách kiểm tra và sửa. | Mỗi cá nhân ghi lại tối thiểu 3 lần mình thực sự sử dụng AI. |
+| C10. AI | [12 tình huống](nhat-ky-ai.md) có câu hỏi, điểm thiếu và cách xác minh. | Mỗi người tự ghi ba lần dùng AI có thật trong [nhật ký cá nhân](thuc-hanh.md#nhật-ký-cá-nhân). |
 | C11. Vấn đáp | Đã soạn 10 trang trình chiếu với bảng phân công 5 vai trò và ghi chú thuyết trình. | Điền họ tên, lớp và MSSV thật, tự giải thích phần phụ trách. |
 | C12. Thao tác | Có bài thực hành WordPress, WooCommerce và Git. | Mỗi thành viên luyện thao tác trong 10 phút và kiểm tra kết quả. |
 
@@ -40,9 +40,15 @@ Tạo giỏ khách tạm thời, thêm một sản phẩm giá 549.000 đồng. 
 
 ## Thử mã tùy chỉnh
 
-Các hàm PHP được chạy riêng bằng PHP WebAssembly với hàm WordPress giả lập. Bảy tình huống đăng nhập, bảy tình huống ghi nguồn, sáu tình huống phiên bản CSS, 16 tình huống thống kê và mười tình huống mục lục đều đạt. Thêm 31 tình huống Gemini, tổng cộng 77 tình huống. Mỗi tệp thử cũng hỗ trợ PHP CLI. Kết quả này chỉ kiểm tra logic cô lập.
+Chạy sáu bộ thử bằng PHP WebAssembly với hàm WordPress giả lập. Đạt 106 tình huống, gồm 7 về đăng nhập, 7 về ghi nguồn, 6 về phiên bản CSS, 16 về thống kê, 39 về mục lục và liên kết, 31 về Gemini. Các bài thử trên website được ghi riêng.
 
-## Kiểm tra Google ngày 16/12/2026
+## Google Search Console tối 16/12/2026
+
+Lần kiểm tra từng URL cho thấy [4 bài đã được lập chỉ mục](../google-20-bai-16-12.csv). Đó là bài mua và theo dõi đơn, phụ kiện cần thiết, điện thoại dưới 5 triệu và bảo mật điện thoại. Trong 16 bài còn lại, lần xem gần nhất của 12 bài báo đã phát hiện, 4 bài báo Google chưa nhận diện URL.
+
+Google nhận thêm sáu yêu cầu ưu tiên cho bài sạc nhanh, laptop sinh viên, chọn sạc USB-C, RAM, so sánh iPhone với Samsung và chọn iPhone 13, 14, 15. Khi gửi bài chụp ảnh, Google báo hết hạn ngạch ngày. Trạng thái trong bảng ghi kết quả kiểm tra trước khi yêu cầu và phản hồi xếp hàng ở hai cột riêng. Kiểm tra lại các URL chưa có xác nhận trước khi gửi tiếp. Không gửi lại một URL chỉ để đẩy thứ tự.
+
+## Lần kiểm tra Google trước đó trong ngày
 
 Đã kiểm tra từng URL trong [bảng 20 bài](../kiem-tra-20-bai.csv) trên thuộc tính HTTPS của cửa hàng. Cả 20 bài trả HTTP 200, có URL chuẩn khớp và nằm trong [sitemap bài viết](https://danhherlitt.id.vn/post-sitemap.xml). Ở lượt kiểm tra đầu tiên, Google chưa nhận diện 20 URL. Khi kiểm tra lại từng URL chiều 16/12, cả 20 bài đều chuyển sang trạng thái “Đã phát hiện thấy – hiện chưa được lập chỉ mục”. Google đã nhận yêu cầu đưa ba bài [điện thoại dưới 5 triệu](https://danhherlitt.id.vn/2026/12/02/dien-thoai-duoi-5-trieu/), [bảo mật điện thoại](https://danhherlitt.id.vn/2026/12/02/bao-mat-dien-thoai/) và [phụ kiện cần thiết](https://danhherlitt.id.vn/2026/12/02/phu-kien-dien-thoai-can-thiet/) vào hàng đợi ưu tiên. Hàng đợi này không bảo đảm bài sẽ xuất hiện trên kết quả tìm kiếm.
 
@@ -74,7 +80,7 @@ Ngày 16/12/2026, [Site Kit trong WordPress](https://danhherlitt.id.vn/wp-admin/
 | Chính sách bảo mật | Khách có thể đổi lựa chọn. Trang này không gửi lượt xem qua thẻ DCM. |
 | Tài khoản, liên hệ, giỏ hàng, tra cứu đơn | Không có mã GA4 hay thư viện đo lường trong HTML trả về. |
 | Thanh toán | Với giỏ trống, WooCommerce chuyển về giỏ. Khi thêm một sản phẩm thử, trang thanh toán trả HTTP 200, có trường thanh toán, hỗ trợ COD và phiếu mô phỏng, không có thẻ GA4. Đã xóa sản phẩm thử, giỏ còn 0 món. |
-| Kiểm thử cục bộ | 82 phép thử PHP đạt. Bài thử Node.js kiểm tra từ chối, thu hồi, trình duyệt chặn lưu lựa chọn, chống nạp trùng và bỏ tham số trên URL. |
+| Kiểm thử cục bộ | 106 phép thử PHP đạt. Bài thử Node.js kiểm tra từ chối, thu hồi, trình duyệt chặn lưu lựa chọn, chống nạp trùng và bỏ tham số trên URL. |
 
 Bài thử HTML không đo lượt xem trên máy chủ Google. Để trình bày, mở cửa sổ khách, đồng ý thống kê và xem báo cáo Thời gian thực trong Analytics. Người đang đăng nhập WordPress được loại khỏi thống kê.
 
@@ -84,3 +90,10 @@ Bài thử HTML không đo lượt xem trên máy chủ Google. Để trình bà
 - **Trước khi sửa liên kết.** Đọc phần nội dung chính của 20 bài, tìm thấy 50 địa chỉ nội bộ khác nhau không kèm truy vấn. Trong đó 31 địa chỉ trả về 200 trực tiếp. 19 địa chỉ còn lại chuyển hướng 301 một lần đến đúng URL bài đã kiểm tra. Tổng cộng có 20 liên kết qua chuyển hướng trong 20 bài.
 - **Sau khi triển khai ngày 16/12/2026.** DirectAdmin đã sao lưu tệp cũ ngoài thư mục công khai. DCM Reading Guide 1.1.0 thay đường dẫn khi WordPress hiển thị bài và giữ nguyên nội dung trong cơ sở dữ liệu. [Kết quả từng bài](../kiem-tra-lien-ket-20-bai.csv) ghi nhận 20 liên kết trỏ thẳng tới đúng 19 URL đích. Cả 20 bài mở trực tiếp với HTTP 200, có một H1, URL chuẩn khớp và có mặt trong sitemap. Không bài nào có chỉ thị noindex. Các phép thử này không xác nhận Google đã lập chỉ mục. Chạy lại bằng `python -X utf8 tests/reading-live.py --direct`.
 - **Kiểm tra Git.** Chạy `python tests/review-git.py` trong bản sao Git có lịch sử. Công cụ kiểm tra đường dẫn và một số mẫu nhận dạng khóa, tệp cấu hình, bản xuất SQL và địa chỉ hộp thư trong các tệp đã commit. Không in giá trị khớp. Kết quả không thay thế việc đọc từng thay đổi trước khi chia sẻ kho. Công cụ không rà thông tin tác giả nằm trong siêu dữ liệu commit.
+
+
+## Bản cập nhật buổi tối
+
+- DCM Reading Guide 1.2.0 đã lên hosting sau khi sao lưu 1.1.0. Đã đối chiếu 26 liên kết đến 22 tài liệu khác nhau trong 19 bài kỹ thuật. Từng địa chỉ nguồn trả HTTP 200 tại thời điểm thử. Bài hướng dẫn đặt hàng nêu rõ COD, phiếu mô phỏng và liên kết tra cứu. Không sửa bản ghi bài trong cơ sở dữ liệu.
+- Giỏ khách mới có hai sản phẩm cùng mã DM-024, tổng 1.098.000 đồng. DCM5 giảm 54.900 đồng, còn 1.043.100 đồng trước phí vận chuyển. Hai lựa chọn thanh toán xuất hiện. Đã xóa sản phẩm, không đặt đơn hoặc gửi thư.
+- Kiểm tra HTML của 10 trang theo quy tắc xin phép thống kê đều đạt. Trang thanh toán đã được thử thêm với giỏ có sản phẩm.

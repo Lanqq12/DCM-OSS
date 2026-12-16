@@ -74,11 +74,19 @@ def verify(url):
 if __name__ == "__main__":
     with (ROOT / "kiem-tra-20-bai.csv").open(encoding="utf-8-sig", newline="") as source:
         expected = {r["URL"] for r in csv.DictReader(source)}
+    with (ROOT / "nguon-noi-dung-20-bai.csv").open(encoding="utf-8-sig", newline="") as source:
+        refs = {r["URL"]: {r["URL 1"], r["URL 2"]} - {""} for r in csv.DictReader(source)}
+    if refs.keys() != expected or any(not links for links in refs.values()):
+        raise ValueError("Source list differs from the article list")
     news = read(NEWS)
     if (news.guides, news.groups, len(news.links)) != (1, 4, 20) or set(news.links) != expected:
         raise ValueError("Unexpected reading guide")
     with ThreadPoolExecutor(3) as pool:
         checked = list(pool.map(verify, news.links))
+    for url, links in checked:
+        if not refs[url].issubset(links):
+            raise ValueError("Missing citation or tracker link on " + urlsplit(url).path)
+    print("OK published sources and order tracker across 20 posts")
     print("OK 4 groups,", len(checked), "unique live articles with H1, canonical, consent and no noindex")
     short = {BASE + urlsplit(u).path.rstrip("/").split("/")[-1] + "/" for u in expected} - expected
     indirect = [(src, link) for src, links in checked for link in short & links]

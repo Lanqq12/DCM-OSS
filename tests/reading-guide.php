@@ -76,3 +76,20 @@ verify16(dcm16_reading_guide('base')==='base','outside news');
 $slug='tin-tuc-cong-nghe';
 $list=[];
 verify16(dcm16_reading_guide('base')==='base','empty');
+
+$map = dcm16_reference_map();
+verify16(count($map)===19, 'source mapping for technical articles');
+foreach ($map as $name=>[$old,$refs]) {
+    $original = '<p><a href="'.str_replace('&','&#038;',$old).'" target="_blank" rel="noopener">Tài liệu tham khảo</a></p>';
+    $result = dcm16_editorial_notes($original,$name);
+    verify16(substr_count($result,'class="dcm-references"')===1 && substr_count($result,'<li>')===count($refs)
+        && dcm16_editorial_notes($result,$name)===$result, 'article citations '.$name);
+}
+$custom='<p><a href="https://example.invalid/new/">Tài liệu tham khảo</a></p>';
+verify16(dcm16_editorial_notes($custom,'dcm-chon-sac-usb-c')===$custom, 'preserve manual source');
+$question='<p>Đọc thêm <a href="/a/">Màn hình nào?</a>.</p>';
+verify16(dcm16_editorial_notes($question,'dcm-doc-ram-va-bo-nho')===str_replace('</a>.','</a>',$question),'question punctuation');
+verify16(dcm16_editorial_notes($question,'unrelated')===$question,'leave unrelated post alone');
+$checkout='Tại thanh toán, chọn phương thức khi nhận hàng và kiểm tra lại thông tin trước khi gửi.';
+$demo=dcm16_editorial_notes($checkout,'mua-va-theo-doi-don-dcm');
+verify16(strpos($demo,'COD')!==false && strpos($demo,'Phiếu thanh toán mô phỏng')!==false && dcm16_editorial_notes($demo,'mua-va-theo-doi-don-dcm')===$demo,'both demo methods once');

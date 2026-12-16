@@ -2,7 +2,7 @@
 /**
  * Plugin Name: DCM Reading Guide
  * Description: Mục lục bài viết theo nhu cầu trên trang Tin tức của Đẳng Cấp Mobile.
- * Version: 1.1.0
+ * Version: 1.2.0
  * License: GPL-2.0-or-later
  */
 defined('ABSPATH') || exit;
@@ -16,6 +16,100 @@ function dcm16_reading_groups() {
     ];
 }
 
+// Nguồn đi theo từng bài. Giữ nguyên liên kết nếu biên tập viên đã đổi nguồn trong WordPress.
+function dcm16_reference_map() {
+    return [
+        'dcm-doc-ram-va-bo-nho' => ['https://support.google.com/android/answer/7431795', [
+            ['Android Developers giải thích cách hệ thống thu hồi bộ nhớ', 'https://developer.android.com/topic/performance/memory-management'],
+        ]],
+        'dcm-doc-man-hinh-dien-thoai' => ['https://global.samsungdisplay.com/31407?type=main', [
+            ['Samsung Display giải thích vai trò của đèn nền LCD', 'https://global.samsungdisplay.com/31407?type=main'],
+            ['Xiaomi Việt Nam công bố thông số màn hình AMOLED của Redmi Note 13', 'https://www.mi.com/vn/product/redmi-note-13/specs/'],
+        ]],
+        'dcm-chon-sac-usb-c' => ['https://compliance.usb.org/index.asp?Format=Standard&UpdateFile=Cables+and+Connectors', [
+            ['Apple hướng dẫn chọn cáp và bộ nguồn để sạc nhanh iPhone', 'https://support.apple.com/vi-vn/102574'],
+            ['USB-IF hướng dẫn đọc ký hiệu công suất trên cáp USB-C (PDF)', 'https://www.usb.org/sites/default/files/usb_type-c_cable_logo_usage_guidelines_20240903.pdf'],
+        ]],
+        'dien-thoai-cho-sinh-vien' => ['https://news.samsung.com/vn/samsung-galaxy-a15-va-galaxy-a25-5g-ra-mat-voi-thiet-ke-vien-noi-key-island-moi-va-man-hinh-super-amoled-muot-ma', [
+            ['Samsung Việt Nam giới thiệu Galaxy A15 và Galaxy A25 5G', 'https://news.samsung.com/vn/samsung-galaxy-a15-va-galaxy-a25-5g-ra-mat-voi-thiet-ke-vien-noi-key-island-moi-va-man-hinh-super-amoled-muot-ma'],
+        ]],
+        'dien-thoai-duoi-5-trieu' => ['https://www.mi.com/uk/product/redmi-note-13/specs/', [
+            ['Xiaomi Việt Nam công bố thông số Redmi Note 13', 'https://www.mi.com/vn/product/redmi-note-13/specs/'],
+        ]],
+        'so-sanh-iphone-samsung' => ['https://www.apple.com/iphone/compare/', [
+            ['Apple cho phép so sánh cấu hình từng mẫu iPhone', 'https://www.apple.com/iphone/compare/'],
+            ['Samsung Việt Nam giới thiệu các phiên bản Galaxy S24', 'https://www.samsung.com/vn/mobile/mobile-phone-buying-guide/the-new-samsung-galaxy-s24-series/'],
+        ]],
+        'chon-iphone-13-14-15' => ['https://www.apple.com/iphone/compare/', [
+            ['Apple so sánh các đời iPhone và cổng kết nối', 'https://www.apple.com/iphone/compare/'],
+            ['Apple hướng dẫn dùng cổng USB-C trên iPhone 15 trở lên', 'https://support.apple.com/vi-vn/105099'],
+        ]],
+        'dien-thoai-choi-game' => ['https://support.apple.com/en-us/111831', [
+            ['Android Developers phân biệt tốc độ khung hình và tần số quét', 'https://developer.android.com/games/optimize/display-refresh-rate-change'],
+        ]],
+        'bo-nho-128gb-hay-256gb' => ['https://support.google.com/android/answer/7431795', [
+            ['Google hướng dẫn kiểm tra và giải phóng bộ nhớ trên Android', 'https://support.google.com/android/answer/7431795'],
+        ]],
+        'bao-ve-pin-dien-thoai' => ['https://www.apple.com/batteries/maximizing-performance/', [
+            ['Apple hướng dẫn bảo vệ pin và hạn chế ảnh hưởng của nhiệt độ', 'https://www.apple.com/batteries/maximizing-performance/'],
+        ]],
+        'sac-nhanh-va-chai-pin' => ['https://www.apple.com/batteries/maximizing-performance/', [
+            ['Apple giải thích tốc độ sạc và các yếu tố làm chậm quá trình sạc', 'https://support.apple.com/vi-vn/120619'],
+            ['Apple hướng dẫn duy trì tuổi thọ pin', 'https://www.apple.com/batteries/maximizing-performance/'],
+        ]],
+        'dien-thoai-chup-anh-dep' => ['https://support.apple.com/en-us/111831', [
+            ['Xiaomi Việt Nam giới thiệu camera của Redmi Note 13 Pro 5G', 'https://www.mi.com/vn/product/redmi-note-13-pro-5g/'],
+        ]],
+        'co-nen-mua-dien-thoai-5g' => ['https://www.samsung.com/vn/business/smartphones/galaxy-a/galaxy-a25-5g-blue-128gb-sm-a256ezkgxxv/', [
+            ['Samsung Việt Nam công bố băng tần hỗ trợ của Galaxy A25 5G', 'https://www.samsung.com/vn/business/smartphones/galaxy-a/galaxy-a25-5g-blue-128gb-sm-a256ezkgxxv/'],
+        ]],
+        'chuyen-du-lieu-dien-thoai-moi' => ['https://support.google.com/android/answer/13769784', [
+            ['Google hướng dẫn sao chép ứng dụng và dữ liệu sang máy Android mới', 'https://support.google.com/android/answer/13761358?hl=vi'],
+            ['Google hướng dẫn xử lý lỗi khi chuyển dữ liệu', 'https://support.google.com/android/answer/13769784'],
+        ]],
+        'bao-mat-dien-thoai' => ['https://support.google.com/android/answer/9079129', [
+            ['Google hướng dẫn đặt mã khóa màn hình trên Android', 'https://support.google.com/android/answer/9079129'],
+        ]],
+        'phu-kien-dien-thoai-can-thiet' => ['https://compliance.usb.org/index.asp?Format=Standard&UpdateFile=Cables+and+Connectors', [
+            ['Apple hướng dẫn kết nối tai nghe, bộ sạc và phụ kiện USB-C', 'https://support.apple.com/vi-vn/105099'],
+        ]],
+        'kiem-tra-dien-thoai-truoc-khi-mua' => ['https://www.apple.com/iphone/compare/', [
+            ['Apple hướng dẫn kiểm tra iPhone đã qua sử dụng', 'https://support.apple.com/vi-vn/104999'],
+        ]],
+        've-sinh-dien-thoai' => ['https://support.apple.com/en-us/108765', [
+            ['Apple hướng dẫn vệ sinh từng dòng iPhone', 'https://support.apple.com/vi-vn/108765'],
+            ['Samsung hướng dẫn vệ sinh thiết bị Galaxy', 'https://www.samsung.com/vn/support/mobile-devices/how-to-clean-your-samsung-galaxy-device/'],
+        ]],
+        'laptop-cho-sinh-vien-cntt' => ['https://developer.android.com/studio/install', [
+            ['Android Developers công bố yêu cầu cài Android Studio và trình giả lập', 'https://developer.android.com/studio/install'],
+        ]],
+    ];
+}
+
+function dcm16_editorial_notes($html, $slug) {
+    if ($slug === 'mua-va-theo-doi-don-dcm') {
+        $html = str_replace('Tại thanh toán, chọn phương thức khi nhận hàng và kiểm tra lại thông tin trước khi gửi.',
+            'Ở bước thanh toán, chọn Thanh toán khi nhận hàng (COD) hoặc Phiếu thanh toán mô phỏng. Kiểm tra email và tổng tiền sau giảm giá. Cả hai lựa chọn đều dùng cho bài thực hành, không cần chuyển tiền hoặc gửi phiếu.', $html);
+        return str_replace('>Mở DCM Order Tracker</a>', '>Tra cứu đơn hàng bằng mã đơn và email</a>', $html);
+    }
+    $row = dcm16_reference_map()[$slug] ?? null;
+    if (!$row) return $html;
+    // Giới hạn trong đoạn Đọc thêm của DCM, giữ nguyên dấu hỏi trong tiêu đề liên kết.
+    $html = preg_replace('~(<p>Đọc thêm <a [^>]*>[^<]*[?]</a>)[.](</p>)~u', '$1$2', $html) ?? $html;
+    if (strpos($html, 'Tài liệu tham khảo</a>') === false || strpos($html, 'class="dcm-references"') !== false) return $html;
+    return preg_replace_callback(
+        '~<p>\s*<a\s+href="([^"]+)"[^>]*>Tài liệu tham khảo</a>\s*</p>~u',
+        static function ($m) use ($row) {
+            if (html_entity_decode($m[1], ENT_QUOTES | ENT_HTML5, 'UTF-8') !== $row[0]) return $m[0];
+            $items = '';
+            foreach ($row[1] as [$title, $url]) {
+                $items .= '<li><a href="'.esc_url($url).'" target="_blank" rel="noopener noreferrer">'.esc_html($title).'</a></li>';
+            }
+            return '<aside class="dcm-references" aria-label="Nguồn tham khảo"><strong>Nguồn tham khảo</strong><ul>'.$items.'</ul></aside>';
+        }, $html, 1
+    ) ?? $html;
+}
+
 // Chỉ đổi href trùng đường dẫn ngắn của bài công khai. Dùng lại truy vấn của giao diện.
 function dcm16_article_links($html) {
     if (is_admin() || !is_singular('post') || !in_the_loop() || !is_main_query()
@@ -23,6 +117,9 @@ function dcm16_article_links($html) {
         || !is_string($html) || stripos($html, 'href') === false) return $html;
     $entries = dcm_magazine_entries();
     if (!isset($entries[get_the_ID()])) return $html;
+    $current = $entries[get_the_ID()][0];
+    if ($current->post_status !== 'publish' || $current->post_password !== '') return $html;
+    $html = dcm16_editorial_notes($html, $current->post_name);
     $links = [];
     foreach ($entries as $entry) {
         $post = $entry[0];
@@ -72,6 +169,10 @@ function dcm16_reading_guide($html) {
 add_filter('the_content','dcm16_reading_guide',99);
 
 add_action('wp_head', static function () {
+    if (is_singular('post')) {
+        echo '<style id="dcm-reference-style">.page-copy .dcm-references{margin:1.6rem 0;padding:1rem 1.25rem;background:#f7f4fc;border-inline-start:3px solid #6b42a4;color:#291b40;font-size:1rem;line-height:1.6}.page-copy .dcm-references ul{padding-inline-start:1.2em;margin:.35em 0 0}.page-copy .dcm-references a{color:#4f288c;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.page-copy .dcm-references a:focus-visible{outline:2px solid #4f288c;outline-offset:2px}</style>';
+        return;
+    }
     if (!is_page('tin-tuc-cong-nghe')) return;
     ?>
     <style id="dcm-reading-style">

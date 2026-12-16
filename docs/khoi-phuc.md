@@ -1,5 +1,21 @@
 # Thử khôi phục dữ liệu Đẳng Cấp Mobile
 
+## Kết quả mới nhất ngày 16/12/2026
+
+Đã thử hai bản ghép có Reading Guide 1.1.0 và 1.2.0. Bản mới nhất là `20261216-1107-plus-refs` trong thư mục DCM-Backups của tài khoản Windows tạo bản sao. Cơ sở dữ liệu lấy lúc 11 giờ 07. Bản ghép không bao gồm đơn, thay đổi cài đặt hoặc quyền Site Kit phát sinh sau thời điểm đó.
+
+| Phép kiểm tra | Kết quả |
+|---|---|
+| Giải mã DPAPI và so SHA-256 | Cả hai gói đúng mã kiểm tra |
+| Nội dung | 14.946 tệp, CRC đạt. Reading Guide khớp bản 1.2.0. Đối chiếu SHA-256 của 4.323 tệp thuộc ba plugin đã cập nhật. |
+| Nhập vào MySQL Community 8.4.13 | 6.320 dòng. Cả 58 bảng trả OK khi chạy CHECK TABLE. |
+| Đối chiếu dữ liệu | 24 sản phẩm, 20 bài theo URL, 14 đơn, 42 dòng thành phần đơn, 1 mã DCM5, 0 khóa WooCommerce. |
+| Tham chiếu tệp | Khớp 98/98 đường dẫn đính kèm, 5/5 plugin đang bật, tệp CSS của giao diện và 7 plugin bắt buộc. |
+
+Máy thử dùng [MySQL Community Server của Oracle](https://dev.mysql.com/downloads/mysql/8.4.html?os=3) đã kiểm tra chữ ký, chỉ kết nối bằng bộ nhớ dùng chung. Tắt TCP, MySQL X, sự kiện và đọc tệp cục bộ. Tài khoản nhập dữ liệu chỉ có quyền trên cơ sở dữ liệu thử. Đã tắt máy chủ và xóa dữ liệu tạm sau cả hai lần nhập thành công. Không chạy PHP trong bản sao, chưa thử đăng nhập hay đặt hàng trên website dựng lại. Không dùng bản thử để ghi đè cửa hàng.
+
+## Nguồn bản sao
+
 Ngày 16/12/2026, nhóm lấy bản cơ sở dữ liệu lúc 11 giờ 07 và nén riêng năm thư mục nội dung. Bản này có trước khi thêm DCM Reading Guide và cập nhật DCM Credits 1.1.0. Hai tệp mới có trong Git.
 
 ## Vì sao cần hai nguồn
@@ -16,7 +32,7 @@ UpdraftPlus báo hoàn tất nhưng ZIP uploads chỉ có 6,23 KB trong khi thư
 | Mã tùy chỉnh | Có tệp style.css của giao diện đang dùng, 5/5 tệp chính của plugin đang bật và 5 plugin bắt buộc tại thời điểm sao lưu. |
 | Khóa WooCommerce | Bảng khóa API không có dòng dữ liệu sau thu hồi. |
 
-## Giới hạn và cách diễn tập tiếp
+## Giới hạn của lần thử đầu bằng SQLite
 
 Windows chặn thư viện máy chủ MariaDB theo chính sách kiểm tra chữ ký. SQLite chỉ được dùng để đọc lại giá trị và kiểm tra quan hệ. Các kiểu dữ liệu, chỉ mục và hành vi của MariaDB chưa được thử bằng WordPress. Chưa thể kết luận website khởi động được từ bản sao.
 
@@ -38,7 +54,7 @@ Bản sao gốc vẫn giữ nguyên. Thư mục 20261216-1107-plus-21b52d1 chứ
 
 Thư mục cục bộ `20261216-1107-plus-plugins` nằm trong DCM-Backups của tài khoản Windows đã tạo bản sao. Nó giữ dữ liệu lúc 11 giờ 07 và sáu plugin tùy chỉnh như bản bổ sung trên. Ba thư mục Rank Math, Site Kit và WP Mail SMTP được thay bằng mã đã tải lại từ hosting sau khi nâng cấp. Gói nội dung có 14.946 tệp. Toàn bộ 4.323 tệp thuộc ba plugin khớp SHA-256 của WordPress.org. Đã kiểm tra giải mã và SHA-256 của cả hai tệp bằng Restore-DCM.ps1.
 
-Bản ghép không chứa thay đổi cơ sở dữ liệu sau 11 giờ 07. DirectAdmin còn có bản sao dữ liệu riêng lúc 13 giờ 04, ngay trước khi nâng cấp. Chưa thử khởi động WordPress với MariaDB từ các bản này. Khi phục hồi thực tế, chọn đúng cặp dữ liệu và mã cùng thời điểm để tránh mất đơn mới.
+Bản ghép không chứa thay đổi cơ sở dữ liệu sau 11 giờ 07. DirectAdmin còn có bản sao dữ liệu riêng lúc 13 giờ 04, ngay trước khi nâng cấp. Lần thử MySQL bên dưới kiểm tra dữ liệu độc lập với giao diện WordPress. Khi phục hồi thực tế, chọn đúng cặp dữ liệu và mã cùng thời điểm để tránh mất đơn mới.
 
 ## Bản bổ sung sau khi kết nối Site Kit
 

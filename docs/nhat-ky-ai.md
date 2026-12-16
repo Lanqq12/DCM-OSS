@@ -79,3 +79,19 @@ Bài thử so sánh hai điện thoại qua luồng khách nhận được giá 
 **Điểm cần kiểm tra.** Trình hướng dẫn Site Kit đề xuất tự bật theo dõi chuyển đổi. Nếu cả Site Kit và DCM cùng chèn thẻ, mỗi lượt truy cập có thể được ghi hai lần hoặc bị ghi trước khi khách đồng ý.
 
 **Cách làm.** Chọn lại đúng luồng đang dùng, để Site Kit hiển thị báo cáo và dùng DCM Analytics quản lý việc tải thẻ. Kiểm tra ba dịch vụ trong WordPress, so mã trên trang công khai, thử giỏ có hàng và thử logic từ chối, thu hồi trên máy cá nhân. Đã thêm sáu tình huống PHP cho phần thiết lập Site Kit.
+
+## 11. Liên kết và nguồn bài viết ngày 16/12/2026
+
+**Câu hỏi.** Có thể bỏ lượt chuyển hướng khi mở bài liên quan và kiểm tra lại nguồn của 20 bài không?
+
+**Điểm thiếu.** Tất cả trang đều trả 200 sau khi trình duyệt tự chuyển hướng. Kết quả ấy bỏ sót 20 liên kết qua 301. Bài về game dẫn đến thông số iPhone, chưa giải thích quan hệ giữa FPS và tần số quét.
+
+**Kiểm tra và sửa.** Đối chiếu từng href với URL chuẩn, giữ nguyên tham số và liên kết ngoài. Đổi nguồn bài game sang tài liệu Android Developers về tần số quét. Lần thử sau triển khai xác nhận đủ 20 đích liên kết đúng và không còn đường dẫn ngắn.
+
+## 12. Thử phục hồi bằng MySQL ngày 16/12/2026
+
+**Câu hỏi.** Làm sao kiểm tra bản sao có dùng được mà không ảnh hưởng đơn hàng trên hosting?
+
+**Điểm thiếu.** Việc đọc các hàng bằng SQLite chưa kiểm tra cấu trúc bảng và chỉ mục của MySQL. Lần thử đầu cũng dùng một tùy chọn máy khách không được hỗ trợ.
+
+**Kiểm tra và sửa.** Dùng bản MySQL có chữ ký hợp lệ trên máy riêng, tắt kết nối mạng, kiểm tra tùy chọn và nhập dữ liệu bằng tài khoản giới hạn trong cơ sở dữ liệu thử. Chạy CHECK TABLE, kiểm đếm 58 bảng, 14 đơn và đối chiếu 98 tệp đính kèm. Chưa khẳng định toàn bộ WordPress đã khởi động được.
