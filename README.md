@@ -41,13 +41,13 @@ php tests/reading-guide.php
 php tests/gemini-demo.php
 node tests/consent.cjs
 python -X utf8 tests/analytics-live.py
-python -X utf8 tests/reading-live.py
+python -X utf8 tests/reading-live.py --direct
 python -X utf8 tests/review-git.py
 python -X utf8 tests/check.py
 python -X utf8 tests/check.py --live
 ```
 
-Bài thử reading-live.py cần Internet và chỉ đọc trang công khai. Bài thử kiểm tra đủ 20 liên kết, tiêu đề, URL chuẩn, chỉ thị lập chỉ mục, mã xin phép thống kê và cách ẩn mục lục khi lọc tin. Plugin Reading Guide dùng hàm dcm_magazine_entries của giao diện DCM, không hiện mục lục nếu thiếu hàm này.
+Bài thử `reading-live.py` cần Internet và chỉ đọc trang công khai. Tùy chọn `--direct` kiểm tra mỗi bài có liên kết thẳng đến bài khác và phát hiện URL ngắn còn sót. Xem [bảng đối chiếu 20 bài](kiem-tra-lien-ket-20-bai.csv). Bài thử kiểm tra đủ 20 liên kết, tiêu đề, URL chuẩn, chỉ thị lập chỉ mục, mã xin phép thống kê và cách ẩn mục lục khi lọc tin. Plugin Reading Guide dùng hàm dcm_magazine_entries của giao diện DCM, không hiện mục lục nếu thiếu hàm này.
 
 Chạy review-git.py trong bản sao Git có thư mục .git. Tệp ZIP mã nguồn không có lịch sử. Bài thử Node.js dùng mô hình trình duyệt cục bộ, không gửi dữ liệu. Bài thử analytics-live.py đối chiếu HTML của 10 đường dẫn với mã xin phép trong kho. Khi giỏ trống, WooCommerce chuyển thanh toán về giỏ hàng. Xem [kết quả với giỏ có hàng](docs/doi-chieu.md#site-kit-và-quyền-riêng-tư).
 

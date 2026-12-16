@@ -74,13 +74,13 @@ Ngày 16/12/2026, [Site Kit trong WordPress](https://danhherlitt.id.vn/wp-admin/
 | Chính sách bảo mật | Khách có thể đổi lựa chọn. Trang này không gửi lượt xem qua thẻ DCM. |
 | Tài khoản, liên hệ, giỏ hàng, tra cứu đơn | Không có mã GA4 hay thư viện đo lường trong HTML trả về. |
 | Thanh toán | Với giỏ trống, WooCommerce chuyển về giỏ. Khi thêm một sản phẩm thử, trang thanh toán trả HTTP 200, có trường thanh toán, hỗ trợ COD và phiếu mô phỏng, không có thẻ GA4. Đã xóa sản phẩm thử, giỏ còn 0 món. |
-| Kiểm thử cục bộ | 77 phép thử PHP đạt. Bài thử Node.js kiểm tra từ chối, thu hồi, trình duyệt chặn lưu lựa chọn, chống nạp trùng và bỏ tham số trên URL. |
+| Kiểm thử cục bộ | 82 phép thử PHP đạt. Bài thử Node.js kiểm tra từ chối, thu hồi, trình duyệt chặn lưu lựa chọn, chống nạp trùng và bỏ tham số trên URL. |
 
 Bài thử HTML không đo lượt xem trên máy chủ Google. Để trình bày, mở cửa sổ khách, đồng ý thống kê và xem báo cáo Thời gian thực trong Analytics. Người đang đăng nhập WordPress được loại khỏi thống kê.
 
 ## Rà soát sau khi kết nối dịch vụ
 
 - **Email.** Resend ghi nhận Delivered cho đúng thư thử từ WP Mail SMTP và xác minh tên miền gửi. Chưa xác định vị trí thư trong Gmail. Không có đơn mới phát sinh trong lần thử này.
-- **Liên kết bài viết.** Đọc phần nội dung chính của 20 bài, tìm thấy 50 địa chỉ nội bộ khác nhau không kèm truy vấn. Trong đó 31 địa chỉ trả về 200 trực tiếp. 19 địa chỉ còn lại chuyển hướng 301 một lần đến đúng URL bài đã kiểm tra. Có 20 cặp bài nguồn và đích cần rút ngắn đường dẫn.
-- **Phiên bản cục bộ.** DCM Reading Guide 1.1.0 chuẩn hóa liên kết khi WordPress hiển thị bài, giữ nguyên bản ghi trong cơ sở dữ liệu. Thêm 5 phép thử, tổng cộng 82 tình huống PHP. Chưa triển khai bản 1.1.0 lên hosting. Sau khi triển khai, chạy `python -X utf8 tests/reading-live.py --direct` để kiểm tra 20 bài.
+- **Trước khi sửa liên kết.** Đọc phần nội dung chính của 20 bài, tìm thấy 50 địa chỉ nội bộ khác nhau không kèm truy vấn. Trong đó 31 địa chỉ trả về 200 trực tiếp. 19 địa chỉ còn lại chuyển hướng 301 một lần đến đúng URL bài đã kiểm tra. Tổng cộng có 20 liên kết qua chuyển hướng trong 20 bài.
+- **Sau khi triển khai ngày 16/12/2026.** DirectAdmin đã sao lưu tệp cũ ngoài thư mục công khai. DCM Reading Guide 1.1.0 thay đường dẫn khi WordPress hiển thị bài và giữ nguyên nội dung trong cơ sở dữ liệu. [Kết quả từng bài](../kiem-tra-lien-ket-20-bai.csv) ghi nhận 20 liên kết trỏ thẳng tới đúng 19 URL đích. Cả 20 bài mở trực tiếp với HTTP 200, có một H1, URL chuẩn khớp và có mặt trong sitemap. Không bài nào có chỉ thị noindex. Các phép thử này không xác nhận Google đã lập chỉ mục. Chạy lại bằng `python -X utf8 tests/reading-live.py --direct`.
 - **Kiểm tra Git.** Chạy `python tests/review-git.py` trong bản sao Git có lịch sử. Công cụ kiểm tra đường dẫn và một số mẫu nhận dạng khóa, tệp cấu hình, bản xuất SQL và địa chỉ hộp thư trong các tệp đã commit. Không in giá trị khớp. Kết quả không thay thế việc đọc từng thay đổi trước khi chia sẻ kho. Công cụ không rà thông tin tác giả nằm trong siêu dữ liệu commit.

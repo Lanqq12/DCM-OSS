@@ -36,7 +36,7 @@ Trang Cập nhật cho biết WordPress 7.2 và các bản dịch đã mới nh�
 | DCM File Policy | Không khai báo phiên bản |
 | DCM Gemini • Tư vấn sản phẩm | 2.0.2 |
 | DCM Login Limit | 1.0.0 |
-| DCM Reading Guide | 1.0.0 |
+| DCM Reading Guide | 1.0.0 khi kiểm kê, sau đó nâng lên 1.1.0 qua DirectAdmin |
 | DCM Style Version | 1.0.0 |
 
 UpdraftPlus hiển thị hai bản sao, lần gần nhất báo thành công lúc 11 giờ 07 phút 39 giây. Cả tệp và cơ sở dữ liệu đều chưa có lịch sao lưu tự động. Xem [phạm vi đã kiểm tra và bản sao bổ sung](khoi-phuc.md).
