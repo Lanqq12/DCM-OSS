@@ -11,9 +11,9 @@
 | B5. Tên miền | HTTP chuyển hướng 301 sang HTTPS. Trang đích tên miền chính trả 200. | Duy trì gia hạn chứng chỉ. |
 | B6. Git | Kho cục bộ có README, LICENSE, .gitignore và mã kiểm thử. | Chưa có link GitHub được xác nhận. Cần đóng góp thật của từng người qua nhiều tuần. |
 | B7. Giấy phép | Có bảng nguồn cho bài viết, sản phẩm và danh sách phần mềm. | 20 ảnh danh mục chưa rõ quyền dùng lại. Giao diện thiếu thông tin giấy phép chính thức. |
-| B8. Bảo mật | Đã thử logic giới hạn đăng nhập, thu hồi hai khóa cũ và [đọc lại 58 bảng cùng 14.879 tệp](khoi-phuc.md). WordPress báo lõi 7.2 là bản mới nhất khi kiểm tra. | Cần khởi chạy bản thử với MariaDB và đối chiếu cập nhật của từng plugin. Chưa kiểm chứng độ mạnh mật khẩu. |
+| B8. Bảo mật | Đã thử logic giới hạn đăng nhập, thu hồi hai khóa cũ và [đọc lại 58 bảng cùng 14.879 tệp](khoi-phuc.md). WordPress báo lõi 7.2 là bản mới nhất khi kiểm tra. | Đã đối chiếu [11.582 tệp của 8 plugin](plugin.md). Cần xác nhận 3 bản cập nhật trên hosting và khởi chạy bản thử với MariaDB. Chưa kiểm chứng độ mạnh mật khẩu. |
 | B9. Tốc độ | PageSpeed điện thoại 98/100, máy tính 99/100. Có robots.txt và sitemap. | Kết quả là một lần đo, sẽ thay đổi theo điều kiện. |
-| C10. AI | Có 7 tình huống kèm cách kiểm tra và sửa. | Mỗi cá nhân ghi lại tối thiểu 3 lần mình thực sự sử dụng AI. |
+| C10. AI | Có 9 tình huống kèm cách kiểm tra và sửa. | Mỗi cá nhân ghi lại tối thiểu 3 lần mình thực sự sử dụng AI. |
 | C11. Vấn đáp | Có bài trình bày và hướng dẫn 5 vai trò. | Điền họ tên, lớp và MSSV thật, tự giải thích phần phụ trách. |
 | C12. Thao tác | Có bài thực hành WordPress, WooCommerce và Git. | Mỗi thành viên luyện thao tác trong 10 phút và kiểm tra kết quả. |
 

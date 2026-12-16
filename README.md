@@ -6,6 +6,7 @@
 
 - [Mục lục trực tiếp trên DCM Magazine](https://danhherlitt.id.vn/tin-tuc-cong-nghe/#dcm-reading)
 - [Kết quả thử phục hồi dữ liệu](docs/khoi-phuc.md)
+- [Phiên bản và tính toàn vẹn của 8 plugin](docs/plugin.md)
 - [Bảng 12 tiêu chí và các phần cần xác minh](docs/doi-chieu.md)
 - [Phân công, câu hỏi và cách thực hành trong wp-admin](docs/thuc-hanh.md)
 - [Nhật ký dùng AI của nhóm](docs/nhat-ky-ai.md)

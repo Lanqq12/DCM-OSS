@@ -27,3 +27,9 @@ Windows chặn thư viện máy chủ MariaDB theo chính sách kiểm tra chữ
 5. Dọn môi trường thử và tệp đã giải mã sau khi hoàn thành. Không chuyển cơ sở dữ liệu, tệp cấu hình, khóa hay thông tin người mua vào kho mã.
 
 Bản mã hóa DPAPI phụ thuộc hồ sơ Windows đã tạo nó. Git và bản sao nội dung phục vụ hai mục đích khác nhau. Không dùng gói Git để khôi phục đơn hàng.
+
+## Bản bổ sung mã tùy chỉnh ngày 16/12/2026
+
+Bản sao gốc vẫn giữ nguyên. Thư mục 20261216-1107-plus-21b52d1 chứa bản sao cơ sở dữ liệu lúc 11 giờ 07 và gói nội dung đã ghép sáu plugin từ commit 21b52d1. Mã DCM File Policy trên hosting được giữ nguyên. Tổng cộng có 14.881 tệp, trong đó có 7 plugin bắt buộc. Khi dùng bản này, bỏ qua bước chép lại plugin từ Git nếu chỉ cần phiên bản 21b52d1.
+
+Đã so SHA-256 của sáu tệp đã ghép với bản cục bộ. Sau đó đã giải mã kiểm tra lại cả hai gói bằng Restore-DCM.ps1 mà không xuất dữ liệu khách ra tệp. Đây là bản ghép để diễn tập. Các đơn hàng hoặc thiết lập thay đổi sau 11 giờ 07 không có trong cơ sở dữ liệu này.

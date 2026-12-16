@@ -63,3 +63,11 @@ Bản nháp từ các lần làm việc thực tế với Codex. Khi nộp phầ
 Khách cần tự nhập câu hỏi ngay trong khung chat. Nhóm thay sáu lựa chọn có sẵn bằng ô nhập tự do, tách riêng hội thoại nhân viên và thêm lựa chọn gửi từng câu hỏi sản phẩm cho Gemini. Bộ lọc của DCM vẫn trả kết quả khi khách bỏ trống ô xác nhận.
 
 Bài thử so sánh hai điện thoại qua luồng khách nhận được giá chênh lệch 300.000 đồng, khớp WooCommerce. Kiểm tra riêng trường hợp thiếu xác nhận, có email trong câu hỏi, các đường dẫn sản phẩm và hiển thị trên màn hình hẹp. Xem [cách kiểm tra lại](gemini.md).
+
+## 9. Đối chiếu tệp plugin ngày 16/12/2026
+
+**Câu hỏi.** Plugin có bản cập nhật nào và những tệp khác bản phát hành có phải đã bị sửa trái phép không?
+
+**Điểm thiếu.** Lần so sánh đầu tiên dùng riêng gói phát hành trên kho plugin, nên báo khác hai tệp Hello Dolly và Akismet đi kèm WordPress. Phiên bản của bản sao cũng có thể khác phiên bản hiện tại trên hosting.
+
+**Cách đối chiếu và sửa.** So tiếp hai tệp với mã kiểm tra của WordPress 7.2 và xác nhận cả hai khớp. Tách kết quả kiểm tra bản sao, kết quả trên trang công khai và tình trạng triển khai. Viết bài thử để có thể kiểm tra lại mà không phải tải bản sao chứa dữ liệu riêng lên dịch vụ bên ngoài.
