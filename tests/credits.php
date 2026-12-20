@@ -25,5 +25,8 @@ foreach (['admin'=>true, 'slug'=>'lien-he', 'loop'=>false, 'main'=>false] as $fi
     $GLOBALS[$field] = $original;
 }
 $body = dcm15_credits('DCM');
-check_credit(strpos($body,'DCM<section') === 0 && substr_count($body,'<li>') === 12 && strpos($body,'DCM Reading Guide') !== false && strpos($body,'Gemini API') !== false, 'twelve credits');
+check_credit(strpos($body,'DCM<section') === 0 && substr_count($body,'<li>') === 14 && strpos($body,'DCM Reading Guide') !== false && strpos($body,'Gemini API') !== false, 'fourteen credits');
+foreach (['DCM File Policy','Đẳng Cấp Mobile 3.27.1','DCM Magazine','CC BY-SA 4.0','CC BY 4.0','chưa xác minh quyền đăng lại','Pexels'] as $text) {
+    check_credit(strpos($body, $text) !== false, $text);
+}
 check_credit(dcm15_credits($body) === $body, 'no duplicates');
